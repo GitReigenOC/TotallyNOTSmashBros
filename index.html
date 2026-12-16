@@ -3554,6 +3554,215 @@
             text-overflow: clip;
         }
     </style>
+    <style id="cs-polish">
+        #charSelectScreen .cs-filterbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 4px 2px 8px
+        }
+
+        #charSelectScreen #csSearch {
+            flex: 0 1 240px;
+            min-width: 140px;
+            background: rgba(255, 255, 255, .07);
+            border: 1.5px solid rgba(255, 255, 255, .2);
+            border-radius: 999px;
+            color: #fff;
+            padding: 7px 14px;
+            font: 600 13px/1 inherit;
+            outline: none;
+            transition: border-color .15s, box-shadow .15s, background .15s
+        }
+
+        #charSelectScreen #csSearch:focus {
+            border-color: #ffe14d;
+            box-shadow: 0 0 0 3px rgba(255, 225, 77, .25);
+            background: rgba(255, 255, 255, .12)
+        }
+
+        #charSelectScreen .cs-series-chips {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            flex: 1 1 200px;
+            scrollbar-width: none
+        }
+
+        #charSelectScreen .cs-series-chips::-webkit-scrollbar {
+            display: none
+        }
+
+        #charSelectScreen .cs-schip {
+            flex: none;
+            border: 1.5px solid rgba(255, 255, 255, .18);
+            background: rgba(255, 255, 255, .05);
+            color: #cbd5e1;
+            border-radius: 999px;
+            padding: 5px 11px;
+            font: 700 11px/1 inherit;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all .14s
+        }
+
+        #charSelectScreen .cs-schip:hover {
+            border-color: #fff;
+            color: #fff
+        }
+
+        #charSelectScreen .cs-schip.on {
+            background: #ffe14d;
+            border-color: #ffe14d;
+            color: #111
+        }
+
+        #charSelectScreen .cs-count {
+            font: 700 11px/1 inherit;
+            color: #94a3b8;
+            letter-spacing: .08em
+        }
+
+        #charSelectScreen .ui3-char.cs-hide {
+            display: none !important
+        }
+
+        #charSelectScreen .ui3-char {
+            animation: csIn .38s cubic-bezier(.22, 1, .36, 1) backwards;
+            animation-delay: calc(var(--i, 0)*18ms)
+        }
+
+        @keyframes csIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(.94)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        #charSelectScreen .ui3-char:hover {
+            border-color: var(--char-color);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, .55), 0 0 22px var(--char-glow)
+        }
+
+        #charSelectScreen .ui3-char:focus-visible {
+            outline: 3px solid #ffe14d;
+            outline-offset: 2px
+        }
+
+        #charSelectScreen .ui3-char-plate {
+            background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .78) 55%)
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            #charSelectScreen .ui3-char {
+                animation: none
+            }
+        }
+
+        #charSelectScreen .cs-gridwrap {
+            flex-direction: column;
+            gap: 2px
+        }
+
+        #charSelectScreen .cs-filterbar {
+            flex: none;
+            position: relative;
+            z-index: 6
+        }
+
+        #charSelectScreen #rosterGrid {
+            position: relative;
+            inset: auto;
+            flex: 1 1 0;
+            min-height: 0;
+            height: auto;
+            gap: 8px;
+            padding: 4px 2px
+        }
+
+        #charSelectScreen .ui3-char {
+            border-radius: 3px;
+            clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+            border: none;
+            box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .18)
+        }
+
+        #charSelectScreen .ui3-char::before {
+            opacity: .55
+        }
+
+        #charSelectScreen .ui3-char-plate {
+            padding: 16px 6px 7px;
+            border-bottom: 4px solid var(--char-color)
+        }
+
+        #charSelectScreen .ui3-char-name {
+            font-size: clamp(.6rem, .95vw, .86rem);
+            letter-spacing: .03em
+        }
+
+        #charSelectScreen .ui3-char-series {
+            color: var(--char-color);
+            opacity: .9
+        }
+
+        #charSelectScreen .ui3-char-art canvas {
+            transition: transform .22s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        #charSelectScreen .ui3-char:hover .ui3-char-art canvas {
+            transform: scale(1.08) translateY(-2%)
+        }
+
+        #charSelectScreen .ui3-char:hover {
+            transform: translateY(-4px) scale(1.04);
+            z-index: 5;
+            filter: brightness(1.08)
+        }
+
+        #charSelectScreen .ui3-char.is-picked {
+            clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+            box-shadow: inset 0 0 0 3px #ffe14d, 0 0 24px rgba(255, 225, 77, .5)
+        }
+
+        body.is-random-rolling #charSelectScreen #rosterGrid>.ui3-char {
+            filter: saturate(.45) brightness(.55)
+        }
+
+        #charSelectScreen #rosterGrid>.ui3-char.roll-on {
+            filter: brightness(1.35) saturate(1.2) !important;
+            transform: translateY(-8px) scale(1.09);
+            z-index: 8;
+            box-shadow: inset 0 0 0 3px #facc15, 0 0 34px rgba(250, 204, 21, .85);
+            animation: csRollPulse .16s ease-out
+        }
+
+        @keyframes csRollPulse {
+            from {
+                transform: translateY(-2px) scale(1.0)
+            }
+
+            to {
+                transform: translateY(-8px) scale(1.09)
+            }
+        }
+
+        #charSelectScreen #rosterGrid>.ui3-char.roll-on::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(250, 204, 21, .35), transparent 60%);
+            z-index: 3;
+            pointer-events: none
+        }
+    </style>
 </head>
 
 <body>
@@ -5238,10 +5447,32 @@
                                 onclick="UI.setSmashBallRule(true)">ON</button>
                             <button class="diff-pill" data-sball="OFF" onclick="UI.setSmashBallRule(false)">OFF</button>
                         </div>
+
+                        <div class="diff-bar cs-chip" id="hazardRuleWrap">
+                            <span class="cs-chip-label">HAZARDS</span>
+                            <button class="diff-pill active" data-hz="OFF"
+                                onclick="window.__setMapFx('hazards',false,this)">OFF</button>
+                            <button class="diff-pill" data-hz="ON"
+                                onclick="window.__setMapFx('hazards',true,this)">ON</button>
+                        </div>
+
+                        <div class="diff-bar cs-chip" id="buffRuleWrap">
+                            <span class="cs-chip-label">BUFFS</span>
+                            <button class="diff-pill active" data-bf="OFF"
+                                onclick="window.__setMapFx('buffs',false,this)">OFF</button>
+                            <button class="diff-pill" data-bf="ON"
+                                onclick="window.__setMapFx('buffs',true,this)">ON</button>
+                        </div>
                     </div>
                 </div>
 
                 <div class="cs-gridwrap">
+                    <div class="cs-filterbar">
+                        <input id="csSearch" type="search" placeholder="Search fighters or series…" autocomplete="off"
+                            aria-label="Search fighters">
+                        <div id="csSeriesChips" class="cs-series-chips"></div>
+                        <div id="csCount" class="cs-count"></div>
+                    </div>
                     <div id="rosterGrid" class="ui3-roster"></div>
                 </div>
 
@@ -5792,6 +6023,48 @@
                             with five-second ability cooldowns, and <strong>only the opposing form can really hurt
                                 the other</strong> — Satella cannot die to anyone else.
                         </div>
+                        <div style="background:#1e293b;padding:10px;border-radius:10px;">
+                            <strong style="color:#fde047;">FLEETWAY:</strong> the golden hedgehog with the wrong smile —
+                            fast, floaty and never quite touching the floor. <strong>Specials:</strong> Neutral
+                            <span class="kbd">K</span> <em>Eye Pulse</em> (tap for a pair of quick lances, hold for a
+                            sustained Gaster-class beam — it always pushes foes away) • Side <span class="kbd">K</span>
+                            <em>Chaos Dash</em> (a tempo move: three prompts appear, press the <strong>exact key
+                                shown</strong>
+                            — <span class="kbd">Z</span> <span class="kbd">X</span> <span class="kbd">C</span> — inside
+                            the short
+                            window. Wrong keys and mashing count as misses. Each clean read dashes and grants a brief
+                            parry; three perfect reads trigger the <em>Chaos Drain</em> grab) • Up <span
+                                class="kbd">K</span>
+                            <em>Spin Dash Zig-Zag</em> (homes in, collar grab and slam; single-use recovery) • Down
+                            <span class="kbd">K</span> <em>Chaos Shockwave</em> (shoves everything away from him).
+                            <strong>Final Smash (<span class="kbd">U</span>):</strong> <em>CHAOS BURST</em> — all of it,
+                            at once.
+                        </div>
+                        <div style="background:#1e293b;padding:10px;border-radius:10px;">
+                            <strong style="color:#a5f3fc;">THE TSARITSA:</strong> the Cryo Archon — a royal zoner with a
+                            scepter-glaive and a bow. Everything she lands builds <em>Frostbite</em>: past 50 her reach
+                            widens
+                            and chills, and at 100 she enters <em>Sovereign Frost</em>. <strong>Specials:</strong>
+                            Neutral
+                            <span class="kbd">K</span> <em>Winter's Lance / Cryo Arrow</em> (tap for a quick arrow, hold
+                            to draw
+                            a piercing one — a full draw, or a shorter draw at 50+ Frostbite, enters <strong>Sovereign
+                                Cryo
+                                Mode</strong>, a 15-second bow stance) • Side <span class="kbd">K</span> <em>Rime
+                                Waltz</em> (skating
+                            slash) — in bow mode <em>Rime Volley</em> (cinematic triple arrow + Sovereign shot) • Up
+                            <span class="kbd">K</span> <em>Ascent of Snow</em> (spiral recovery) — in bow mode
+                            <em>Sovereign
+                                Skyfall</em> (she drifts up weightlessly, rains five arrows down the lane in front of
+                            her one after
+                            another, then sinks back down) • Down <span class="kbd">K</span> <em>Permafrost Seal</em>
+                            (plant a
+                            rune, press again to detonate) — in bow mode <em>Glacial Pillar</em> (cinematic shot, a
+                            pillar of ice
+                            erupts under the foe). <strong>Final Smash (<span class="kbd">U</span>):</strong>
+                            <em>Judgment of the
+                                Falling Icicle</em>.
+                        </div>
                     </div>
 
                     <h3 style="color:#fff;margin:16px 0 6px;">3. ARENAS, COMBOS &amp; VICTORY</h3>
@@ -6163,7 +6436,7 @@
                 }
             ],
             fleetway: [
-                { name: 'Fleetway Super', filter: null, palette: null, fx: null },
+                { name: 'Fleetway', filter: null, palette: null, fx: null },
                 {
                     // The comic's chaos bleed: deeper gold fur, red-hot eyes, black shoe stripe
                     name: 'Chaos Bleed', filter: null,
@@ -6530,7 +6803,7 @@
             },
             fleetway: {
                 id: 'fleetway',
-                name: 'Fleetway Sonic',
+                name: 'Fleetway',
                 series: 'Sonic the Comic',
                 color: '#fde047',
                 weight: 82,
@@ -8851,6 +9124,7 @@
 
             function launchMatch() {
                 SoundFX.ensureCtx();
+                if (window.__MAPFX) { window.__MAPFX.items.length = 0; window.__MAPFX.hazT = 300; window.__MAPFX.buffT = 420; }
                 UI.hideAllScreens();
                 const _hudLayer = document.getElementById('hudLayer');
                 _hudLayer.classList.remove('hidden');
@@ -9194,9 +9468,9 @@
                     y: typeof customY === 'number' ? customY : (stg.floor.y - 160),
                     vx: (Math.random() < 0.5 ? -1 : 1) * 2.4,
                     vy: 0,
-                    r: 23,
-                    hp: 26,
-                    maxHp: 26,
+                    r: 34,
+                    hp: 18,
+                    maxHp: 18,
                     phase: Math.random() * Math.PI * 2,
                     spin: Math.random() * Math.PI * 2,
                     tilt: 0,
@@ -9287,6 +9561,7 @@
                 }
 
                 updateSmashBall();
+                updateMapFx();
 
                 const inputs = gatherInputs();
                 for (let i = 0; i < fighters.length; i++) {
@@ -9315,6 +9590,77 @@
                 updateParticlesAndCamera();
                 updateHudDOM(false);
                 broadcastStateIfHost();
+            }
+
+            // ---- MAP MODIFIERS: optional hazards (telegraphed strikes) and buff orbs ----
+            window.__MAPFX = window.__MAPFX || { hazards: false, buffs: false, items: [], hazT: 300, buffT: 420 };
+            function updateMapFx() {
+                const M = window.__MAPFX;
+                if (!M || mode === 'TRAINING' || !fighters.length) return;
+                fighters.forEach((f) => {
+                    if (f.mapPower > 0) f.mapPower--;
+                    if (f.mapGuard > 0) { f.mapGuard--; f.invulnFrames = Math.max(f.invulnFrames || 0, 2); }
+                });
+                const stg = STAGES[stageId];
+                const floorY = stg && stg.floor ? stg.floor.y : 120;
+                if (M.hazards) {
+                    M.hazT--;
+                    if (M.hazT <= 0) {
+                        M.hazT = 420 + Math.floor(Math.random() * 240);
+                        const tgt = fighters[Math.floor(Math.random() * fighters.length)];
+                        const hx = Math.max(-340, Math.min(340, (tgt && Math.random() < 0.6 ? tgt.x : (Math.random() - 0.5) * 680)));
+                        M.items.push({ type: 'strike', x: hx, y: floorY, warn: 55, life: 75 });
+                        try { SoundFX.play('special_charge'); } catch (e) { }
+                    }
+                }
+                if (M.buffs) {
+                    M.buffT--;
+                    if (M.buffT <= 0 && M.items.filter((o) => o.type === 'orb').length < 2) {
+                        M.buffT = 540 + Math.floor(Math.random() * 300);
+                        const kinds = ['heal', 'power', 'guard'];
+                        M.items.push({ type: 'orb', kind: kinds[Math.floor(Math.random() * 3)], x: (Math.random() - 0.5) * 560, y: floorY - 110 - Math.random() * 80, life: 720, ph: Math.random() * 6 });
+                    }
+                }
+                for (let i = M.items.length - 1; i >= 0; i--) {
+                    const o = M.items[i];
+                    o.life--;
+                    if (o.type === 'strike') {
+                        if (o.warn > 0) { o.warn--; }
+                        else if (o.warn === 0) {
+                            o.warn = -1;
+                            triggerShake(14, 16);
+                            screenFlash('255, 240, 200', 6, 0.22);
+                            addShockwave(o.x, o.y - 6, '#fde68a', 190, 18);
+                            spawnParticles(o.x, o.y - 20, '#f97316', 24, 12, 6, 20, { glow: true, spread: Math.PI * 2 });
+                            try { SoundFX.play('fire_explosion'); } catch (e) { }
+                            fighters.forEach((f) => {
+                                if (f.state === 'KO' || f.state === 'RESPAWN' || f.state === 'FINAL_SMASH' || f.invulnFrames > 0) return;
+                                if (Math.abs(f.x - o.x) < 62 && f.y > o.y - 320) {
+                                    f.percent = Math.min(999.9, Number((f.percent + 9).toFixed(1)));
+                                    f.state = 'HITSTUN';
+                                    f.hitstunFrames = 30;
+                                    f.vy = -13 - f.percent * 0.02;
+                                    f.vx = (f.x >= o.x ? 1 : -1) * (5 + f.percent * 0.03);
+                                    f.grounded = false;
+                                    triggerHudShake(f.index);
+                                }
+                            });
+                        }
+                        if (o.life <= 0) M.items.splice(i, 1);
+                    } else if (o.type === 'orb') {
+                        o.y += Math.sin((o.life + o.ph * 10) * 0.05) * 0.25;
+                        const taker = fighters.find((f) => f.state !== 'KO' && f.state !== 'RESPAWN' && Math.hypot(f.x - o.x, (f.y - 45) - o.y) < 38);
+                        if (taker) {
+                            if (o.kind === 'heal') { taker.percent = Math.max(0, Number((taker.percent - 15).toFixed(1))); UI.toast('HEAL — -15%'); }
+                            else if (o.kind === 'power') { taker.mapPower = 600; UI.toast('POWER — +30% DAMAGE'); }
+                            else { taker.mapGuard = 150; UI.toast('GUARD — INVINCIBLE'); }
+                            addShockwave(o.x, o.y, '#a7f3d0', 90, 12);
+                            spawnParticles(o.x, o.y, '#ffffff', 14, 7, 4, 16, { glow: true, spread: Math.PI * 2 });
+                            try { SoundFX.play('smash_hit'); } catch (e) { }
+                            M.items.splice(i, 1);
+                        } else if (o.life <= 0) M.items.splice(i, 1);
+                    }
+                }
             }
 
             function updateSmashBall() {
@@ -9352,7 +9698,7 @@
                 }
 
                 for (const p of projectiles) {
-                    if (Math.hypot(p.x - smashBall.x, p.y - smashBall.y) < p.r + smashBall.r + 8) {
+                    if (Math.hypot(p.x - smashBall.x, p.y - smashBall.y) < p.r + smashBall.r + 20) {
                         damageSmashBall(fighters[p.owner], p.dmg || 8, Math.sign(p.vx) || 1);
                         if (!p.pierce) p.life = 0;
                         break;
@@ -10676,6 +11022,31 @@
                 // Hitstun + Directional Influence
                 if (f.state === 'HITSTUN') {
                     f.hitstunFrames--;
+                    // ---- COMBO LOCK: stay stunned while the attacker's string is still running ----
+                    // The victim is held until the attacker's move finishes, the string drops
+                    // (attacker idle / hit), or they shield-dodge inside the attacker's end lag.
+                    {
+                        const _ca = fighters[1 - f.index];
+                        const _md = _ca && _ca.moveData;
+                        if (f.hitstunFrames > 2) f.__comboHold = 0;
+                        if (f.hitstunFrames <= 1 && !f.tumble && _ca && _ca !== f && _md &&
+                            (_ca.state === 'ATTACK' || _ca.state === 'SPECIAL') &&
+                            (f.__comboHold || 0) < 70 && f.percent < 200) {
+                            const _act = (_md.startup || 0) + (_md.active || 0);
+                            const _tot = _act + (_md.endlag || 0);
+                            const _inEnd = _ca.stateFrame > _act && _ca.stateFrame <= _tot;
+                            if (_inEnd && inp.shield && _ca.stateFrame > _act + 2) {
+                                // perfect dodge inside the end lag breaks the combo
+                                f.__comboHold = 999;
+                                f.invulnFrames = Math.max(f.invulnFrames || 0, 10);
+                                SoundFX.play('shield');
+                                spawnParticles(f.x, f.y - 44, '#ffffff', 8, 5, 3, 10, { glow: true });
+                            } else if (_ca.stateFrame <= _tot) {
+                                f.hitstunFrames = 2;
+                                f.__comboHold = (f.__comboHold || 0) + 1;
+                            }
+                        }
+                    }
                     const diX = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
                     const diY = (inp.down ? 1 : 0) - (inp.up ? 1 : 0);
 
@@ -15212,18 +15583,14 @@
                 window.__FWQ = {
                     owner: f.index, key, idx,
                     start: frameCount,
-                    deadline: frameCount + 58,
+                    deadline: frameCount + 34,
                     clicked: -1,
                     resolved: false
                 };
                 // ---- input buffer: a beat pressed a hair early still counts ----
                 // Players naturally hit the button on reaction, which used to land
                 // one or two frames before the prompt appeared and get dropped.
-                const _pb = window.__fwPreBuf;
-                if (_pb && frameCount - _pb.frame <= 11) {
-                    window.__FWQ.clicked = frameCount;
-                    window.__fwPreBuf = null;
-                }
+                window.__fwPreBuf = null;
             }
 
             window.__fwChaosClick = function (k) {
@@ -15264,9 +15631,11 @@
                     }
                     if (!_fwPromptLive()) return;
                     const q = window.__FWQ;
+                    // only the exact prompted key counts; any other key is a fumble
                     if (k === q.key) { e.preventDefault(); _fwBeat(k); return; }
-                    if (_fwTempoCode(e)) {
-                        e.preventDefault(); _fwBeat(q.key);
+                    if (({ Z: 1, X: 1, C: 1, K: 1, J: 1, L: 1 }[k] || _fwTempoCode(e)) && frameCount - q.start >= 2) {
+                        q.wrong = true;
+                        if (q.clicked < 0) q.clicked = frameCount;
                     }
                 }, true);
                 document.addEventListener('pointerdown', (e) => {
@@ -15425,7 +15794,7 @@
                     // Each frame it turns a little toward the target, and the turn rate
                     // itself ramps in over the first several frames, so it curves into
                     // them like a guided dash instead of snapping its facing around.
-                    if (below && Math.abs(foe.x - f.x) < 360) {
+                    if (below && Math.abs(foe.x - f.x) < 250) {
                         const hdx = foe.x - f.x;
                         if (Math.abs(hdx) > 16) {
                             C.turn = Math.min(1, (C.turn || 0) + 1 / 14);
@@ -15449,7 +15818,7 @@
                             // No early penalty any more: hitting the beat fast is
                             // skill, not a miss. Only a press on the opening frame
                             // of the prompt is treated as a fluke.
-                            const early = (q.clicked - q.start) < 0;
+                            const early = !!q.wrong || (q.clicked - q.start) < 0;
                             const el = document.querySelector('#fwChaosPrompt .fwq-key');
                             if (el) el.classList.add(early ? 'miss' : 'hit');
                             if (!early) {
@@ -15457,7 +15826,7 @@
                                 // A clean read on the beat is a parry window: Fleetway
                                 // slips through the next few frames of danger. Later
                                 // keys in the sequence are worth more.
-                                const ifr = C.hits >= 3 ? 30 : (C.hits === 2 ? 22 : 16);
+                                const ifr = C.hits >= 3 ? 14 : (C.hits === 2 ? 10 : 7);
                                 f.invulnFrames = Math.max(f.invulnFrames || 0, ifr);
                                 f.fwKeyIframe = Math.max(f.fwKeyIframe || 0, ifr);
                                 addShockwave(f.x, f.y - 46, '#ffffff', 70, 9);
@@ -15529,8 +15898,8 @@
                             C.drain = 1;
                             // Three perfect reads: he is untouchable through the grab
                             // and the whole siphon.
-                            f.invulnFrames = Math.max(f.invulnFrames || 0, 74);
-                            f.fwKeyIframe = Math.max(f.fwKeyIframe || 0, 74);
+                            f.invulnFrames = Math.max(f.invulnFrames || 0, 36);
+                            f.fwKeyIframe = Math.max(f.fwKeyIframe || 0, 36);
                             SoundFX.play('purple');
                             SoundFX.play('gong');
                             screenFlash('253, 224, 71', 8, 0.22);
@@ -15591,12 +15960,12 @@
                                 SoundFX.play('hit_light');
                                 triggerHudShake(vic.index);
                             }
-                            if (t >= 58) {
+                            if (t >= 50) {
                                 vic.state = 'HITSTUN';
                                 vic.hitstunFrames = 46;
                                 vic.softTrapped = false;
                                 vic.tumble = true;
-                                applyHit(f, vic, { dmg: 5.4, bkb: 6.4, kbg: 0.118, angle: 40, heavy: true }, vic.x, vic.y - 42);
+                                applyHit(f, vic, { dmg: 4.2, bkb: 5.6, kbg: 0.102, angle: 40, heavy: true }, vic.x, vic.y - 42);
                                 screenFlash('253, 224, 71', 7, 0.2);
                                 triggerShake(10, 13);
                                 addShockwave(vic.x, vic.y - 40, '#ffffff', 150, 18);
@@ -15851,7 +16220,7 @@
                 const dir = f.tsBowDir || f.facing;
                 const aim = f.tsBowAim || 0;
                 const spd = 26;
-                const bx = f.x + dir * 36, by = f.y - 62;
+                const bx = f.tsBowHand ? f.x + f.tsBowHand.x : f.x + dir * 36, by = f.tsBowHand ? f.y + f.tsBowHand.y : f.y - 62;
                 SoundFX.play('ice');
                 SoundFX.play('swing');
                 triggerShake(2.2, 5);
@@ -15902,7 +16271,7 @@
                 };
                 const wide = frost() >= 50 ? 1.16 : 1.0;
                 const sov = frost() >= 100;
-                const spearTip = () => ({ x: f.x + f.facing * 44, y: f.y - 58 });
+                const spearTip = () => ((f.sovMode || 0) > 0 && f.tsBowHand) ? { x: f.x + f.tsBowHand.x, y: f.y + f.tsBowHand.y } : { x: f.x + f.facing * 44, y: f.y - 58 };
                 if (sf === 1) {
                     f.tsCharge = 0;
                     f.tsFired = false;
@@ -16038,7 +16407,7 @@
                         // she hangs at the apex while the bowstring comes back
                         if (sf >= 4 && sf <= 16) f.vy = Math.min(f.vy * 0.8, 1.6);
                         if (sf <= 16 && sf % 2 === 0) {
-                            const bx = f.x + f.facing * 34, by = f.y - 62;
+                            const bx = f.tsBowHand ? f.x + f.tsBowHand.x : f.x + f.facing * 34, by = f.tsBowHand ? f.y + f.tsBowHand.y : f.y - 62;
                             for (let i = 0; i < 2; i++) {
                                 const a = Math.random() * Math.PI * 2;
                                 const rr = Math.max(6, 46 - sf * 1.6);
@@ -16048,7 +16417,7 @@
                             }
                         }
                         if (sf === 18) {
-                            const bx = f.x + f.facing * 34, by = f.y - 62;
+                            const bx = f.tsBowHand ? f.x + f.tsBowHand.x : f.x + f.facing * 34, by = f.tsBowHand ? f.y + f.tsBowHand.y : f.y - 62;
                             SoundFX.play('laser');
                             SoundFX.play('ice');
                             screenFlash('224, 242, 254', 7, 0.26);
@@ -16153,6 +16522,96 @@
                     return;
                 }
 
+                // ---------------- SOVEREIGN SKYFALL (bow mode up special) ----------------
+                if (mv === 'up_special' && (f.sovMode || 0) > 0) {
+                    const stageDef = (typeof STAGES !== 'undefined' && STAGES[stageId]) ? STAGES[stageId] : null;
+                    const floorY = stageDef && stageDef.floor ? stageDef.floor.y : f.y + 120;
+                    if (sf === 1) {
+                        f.upSpecialUsed = true;
+                        f.vy = -7.5;
+                        f.vx = f.facing * 1.2;
+                        f.grounded = false;
+                        SoundFX.play('jump');
+                        SoundFX.play('ice');
+                        addShockwave(f.x, f.y - 4, '#e0f2fe', 110, 13);
+                        spawnParticles(f.x, f.y - 6, '#bae6fd', 14, 8, 5, 16, { glow: true, angle: -Math.PI / 2, spread: 0.9 });
+                        UI.toast('SOVEREIGN SKYFALL');
+                    }
+                    if (sf <= 32) {
+                        // slow, weightless rise with a soft lean, easing to a hover
+                        f.tsTwirl = Math.sin(sf * 0.11) * 0.2 * f.facing;
+                        f.vy = -6.2 * (1 - sf / 34) - 0.3;
+                        f.vx *= 0.94;
+                        if (sf % 3 === 0) {
+                            const aa = sf * 0.35;
+                            spawnParticles(f.x + Math.cos(aa) * 22, f.y - 20 + Math.sin(aa) * 8,
+                                sf % 2 ? '#ffffff' : '#a5f3fc', 1, 0.8, 2.4, 18,
+                                { glow: true, angle: Math.PI / 2, spread: 0.5, gravity: 0.02 });
+                        }
+                    } else {
+                        f.tsTwirl = 0;
+                        if (sf < 58) { f.vy = Math.min(f.vy, -0.2) * 0.5; f.vx *= 0.8; }
+                    }
+                    // charge-up: frost gathers at the bow, the landing lane is marked on the floor
+                    if (sf >= 8 && sf < 36) {
+                        const cu = (sf - 8) / 28;
+                        const gx = f.tsBowHand ? f.x + f.tsBowHand.x : f.x + f.facing * 34;
+                        const gy = f.tsBowHand ? f.y + f.tsBowHand.y : f.y - 62;
+                        if (sf % 2 === 0) {
+                            for (let i = 0; i < 2; i++) {
+                                const aa = Math.random() * Math.PI * 2;
+                                const rr = 52 - cu * 34;
+                                spawnParticles(gx + Math.cos(aa) * rr, gy + Math.sin(aa) * rr,
+                                    i ? '#ffffff' : '#a5f3fc', 1, 2.6, 2.2 + cu * 2, 12,
+                                    { glow: true, angle: aa + Math.PI, spread: 0.2 });
+                            }
+                        }
+                        if (sf === 14 || sf === 24 || sf === 33) {
+                            addShockwave(gx, gy, sf === 33 ? '#ffffff' : '#a5f3fc', 40 + cu * 70, 11);
+                            SoundFX.play('special_charge');
+                        }
+                        if (sf === 26) {
+                            for (let k = 0; k < 5; k++) {
+                                const mx = f.x + f.facing * (80 + k * 78);
+                                addShockwave(mx, floorY - 2, 'rgba(165, 243, 252, 0.8)', 34, 18);
+                            }
+                        }
+                    }
+                    // five arrows rained down the lane in front of her, one after another
+                    const shots = [36, 40, 44, 48, 52];
+                    const ki = shots.indexOf(sf);
+                    if (ki >= 0) {
+                        const ox = f.tsBowHand ? f.x + f.tsBowHand.x : f.x + f.facing * 34;
+                        const oy = f.tsBowHand ? f.y + f.tsBowHand.y : f.y - 62;
+                        const tx = f.x + f.facing * (80 + ki * 78);
+                        const ddx = tx - ox, ddy = Math.max(40, floorY - oy);
+                        const dl = Math.hypot(ddx, ddy);
+                        const spd = 24;
+                        SoundFX.play('ice');
+                        SoundFX.play('swing');
+                        triggerShake(2.4, 5);
+                        addShockwave(ox, oy, '#a5f3fc', 48, 9);
+                        spawnParticles(ox, oy, '#e0f2fe', 8, 5, 3.4, 12, { glow: true, angle: Math.atan2(ddy, ddx), spread: 0.5 });
+                        projectiles.push({
+                            kind: 'tsar_arrow', owner: f.index,
+                            x: ox, y: oy, vx: ddx / dl * spd, vy: ddy / dl * spd,
+                            r: 9, len: 40, dmg: (6.4 + (sov ? 1.6 : 0)) * wide, bkb: 4.2, kbg: 0.06,
+                            angle: f.facing === 1 ? 52 : 128, life: 40, color: '#a5f3fc',
+                            pierce: false, charge: 0.6, sov, chillFrames: 110, modeShot: true,
+                            stopY: floorY
+                        });
+                        f.vx -= f.facing * 0.6;
+                        addFrost(2);
+                    }
+                    if (sf === 58) {
+                        // drop back down a short way, still in control
+                        f.vy = 3.5;
+                        f.vx = -f.facing * 2;
+                    }
+                    endMove(68);
+                    return;
+                }
+
                 // ---------------- ASCENT OF SNOW ----------------
                 if (mv === 'up_special') {
                     if (sf === 1) {
@@ -16199,6 +16658,62 @@
                 }
 
                 // ---------------- PERMAFROST SEAL ----------------
+                if (mv === 'down_special' && (f.sovMode || 0) > 0) {
+                    /* ---- GLACIAL PILLAR: the same bow cinematic as Rime Volley, but
+                       the arrow buries itself in the floor under the foe and a
+                       pillar of ice erupts. ---- */
+                    if (sf === 1) {
+                        f.facing = foe && foe.x < f.x ? -1 : 1;
+                        f.vx = -f.facing * 8.4;
+                        f.vy = Math.min(f.vy, -5.6);
+                        f.grounded = false;
+                        f.bowCinema = 44;
+                        f.tsCinema = 1;
+                        SoundFX.play('dash');
+                        SoundFX.play('ice');
+                        SZFX.zoomTarget = 1.16;
+                        addShockwave(f.x, f.y - 4, '#a5f3fc', 70, 10);
+                        UI.toast('GLACIAL PILLAR');
+                    }
+                    f.bowCinemaT = sf;
+                    f.vx *= 0.9;
+                    if (sf >= 4 && sf <= 16) f.vy = Math.min(f.vy * 0.8, 1.6);
+                    if (sf <= 16 && sf % 2 === 0) {
+                        const bx = f.tsBowHand ? f.x + f.tsBowHand.x : f.x + f.facing * 34, by = f.tsBowHand ? f.y + f.tsBowHand.y : f.y - 62;
+                        for (let i = 0; i < 2; i++) {
+                            const a = Math.random() * Math.PI * 2;
+                            const rr = Math.max(6, 46 - sf * 1.6);
+                            spawnParticles(bx + Math.cos(a) * rr, by + Math.sin(a) * rr,
+                                i ? '#ffffff' : '#a5f3fc', 1, 3, 2.4, 12,
+                                { glow: true, angle: a + Math.PI, spread: 0.25 });
+                        }
+                    }
+                    if (sf === 18) {
+                        const bx = f.tsBowHand ? f.x + f.tsBowHand.x : f.x + f.facing * 34, by = f.tsBowHand ? f.y + f.tsBowHand.y : f.y - 62;
+                        SoundFX.play('laser');
+                        SoundFX.play('ice');
+                        screenFlash('224, 242, 254', 7, 0.26);
+                        triggerShake(9, 10);
+                        camera.punch = Math.max(camera.punch, 0.08);
+                        hitstopFrames = Math.max(hitstopFrames, 5);
+                        addShockwave(bx, by, '#ffffff', 130, 14);
+                        const stageDef = (typeof STAGES !== 'undefined' && STAGES[stageId]) ? STAGES[stageId] : null;
+                        const groundY = stageDef && stageDef.floor ? stageDef.floor.y : 120;
+                        const px = (foe && live(foe)) ? Math.max(-380, Math.min(380, foe.x)) : f.x + f.facing * 220;
+                        projectiles.push({
+                            kind: 'tsar_pillar', owner: f.index,
+                            x: px, groundY, warn: 16, grow: 0, hit: false,
+                            dmg: (15 + (sov ? 5 : 0)) * wide, bkb: 7.4, kbg: 0.13, angle: 88,
+                            life: 96, color: '#a5f3fc', chillFrames: 200, sov
+                        });
+                        if (sov) f.frost = 0;
+                        addFrost(9);
+                    }
+                    if (sf === 32) SZFX.zoomTarget = 1;
+                    if (sf === 44) { f.bowCinema = 0; f.tsCinema = 0; }
+                    endMove(48);
+                    return;
+                }
                 if (mv === 'down_special') {
                     f.vx *= 0.82;
                     if (sf === 1) {
@@ -16611,6 +17126,23 @@
                     if (f.grounded) f.vy = 0;
                     f.invulnFrames = Math.max(f.invulnFrames || 0, 4);
                     f.fwUltCharge = Math.min(1, t / CHARGE_END);
+                    // ---- ANGRY CHARGE: roaring rage that builds all the way to the release ----
+                    f.fwRage = t < RELEASE ? Math.min(1, t / CHARGE_END) : 0;
+                    if (t < CHARGE_END && t > 2) {
+                        const rg = t / CHARGE_END;
+                        if (t % 2 === 0) {
+                            spawnParticles(f.x + (Math.random() - 0.5) * 36, f.y - 20 - Math.random() * 40,
+                                Math.random() < 0.6 ? '#ef4444' : '#f97316', 1, 1.2, 4 + rg * 4, 16,
+                                { glow: true, angle: -Math.PI / 2, spread: 0.45, gravity: -0.05 });
+                        }
+                        if (t % 10 === 0) {
+                            addShockwave(f.x, f.y - 46, 'rgba(239, 68, 68, 0.85)', 70 + rg * 90, 12);
+                            triggerShake(1 + rg * 4, 5);
+                            SoundFX.play('hit_light');
+                        }
+                        if (t === 14) UI.toast('RRRAAAAGH!');
+                        if (t === 40) screenFlash('239, 68, 68', 6, 0.16);
+                    }
 
                     // ---- SKY RISE -------------------------------------------------------
                     // He pushes off the stage and climbs into the air while he charges, so
@@ -19934,12 +20466,10 @@
                 const halfW = (m.bothSides ? m.reachX : m.reachX * 0.65) * sizeMult;
                 const halfH = m.reachY * 0.65 * sizeMult;
 
-                if (smashBall && !attacker.hasHitThisMove && m.dmg > 0) {
-                    if (Math.abs(hitCenterX - smashBall.x) < halfW + smashBall.r &&
-                        Math.abs(hitCenterY - smashBall.y) < halfH + smashBall.r) {
-                        attacker.hasHitThisMove = true;
-                        damageSmashBall(attacker, m.dmg * chargeMult, dir);
-                        return;
+                if (smashBall && smashBall.hurtFlash <= 0 && m.dmg > 0) {
+                    if (Math.abs(hitCenterX - smashBall.x) < halfW + smashBall.r + 22 &&
+                        Math.abs(hitCenterY - smashBall.y) < halfH + smashBall.r + 22) {
+                        damageSmashBall(attacker, Math.max(3, m.dmg * chargeMult), dir);
                     }
                 }
 
@@ -20036,6 +20566,19 @@
             }
 
             function applyHit(attacker, defender, move, hitX, hitY) {
+                if (attacker && attacker.mapPower > 0 && move && typeof move.dmg === 'number') move = { ...move, dmg: move.dmg * 1.3 };
+                if (defender && defender.mapGuard > 0) return;
+                // ult hits drive the cinematic impact frames
+                if (attacker && defender && attacker !== defender && attacker.state === 'FINAL_SMASH' &&
+                    frameCount - (attacker.fsHitFrame === undefined ? -999 : attacker.fsHitFrame) > 9) {
+                    attacker.fsHitFrame = frameCount;
+                }
+                // any attack that connects near the Smash Ball also damages it
+                if (smashBall && attacker && attacker !== defender && smashBall.hurtFlash <= 0 &&
+                    typeof hitX === 'number' && typeof hitY === 'number' &&
+                    Math.hypot(hitX - smashBall.x, hitY - smashBall.y) < 150) {
+                    damageSmashBall(attacker, Math.max(3, (move && move.dmg) || 4), Math.sign(smashBall.x - attacker.x) || 1);
+                }
                 // A fighter locked in their own Final Smash cinematic cannot be interrupted by
                 // stray projectiles or assists — only the ult itself resolves the scene.
                 // Isagi's cinematic is absolute: even a missing attacker (hazard, assist,
@@ -20355,7 +20898,6 @@
                         defender.hitstunFrames = Math.max(4, Math.round(defender.hitstunFrames * (1 - relief)));
                         if (spam >= 3) defender.hitstunFrames = Math.min(defender.hitstunFrames, 8);
                         const outDir = Math.sign(defender.x - attacker.x) || attacker.facing || 1;
-                        defender.vx += outDir * (0.9 + spam * 0.7);
                     }
                 }
                 defender.tumble = !move.softMultiHit && knockback > 14.5;
@@ -20369,7 +20911,8 @@
                 // light low-knockback tag, tethers the victim to the attacker for a few
                 // frames so the whole string reads as a drag.
                 const _carryHit = (move.softMultiHit || ((move.kbg || 0) <= 0.052 && (move.dmg || 0) <= 7.6));
-                if (_carryHit && !move.noDrag && attacker && attacker !== defender &&
+                const _isProjectileHit = move.kind !== undefined || move.owner !== undefined;
+                if (false && _carryHit && !move.noDrag && !_isProjectileHit && attacker && attacker !== defender &&
                     defender.state === 'HITSTUN' && !defender.tagId) {
                     defender.dragLink = {
                         src: attacker.index,
@@ -20677,7 +21220,7 @@
                     // Frost anything she puts on the stage into one place: a piercing
                     // lance, the chill trail a Sovereign shot leaves behind, and the
                     // Permafrost Seal rune that detonates underfoot.
-                    if (p.kind === 'tsar_lance' || p.kind === 'tsar_patch' || p.kind === 'tsar_rune' || p.kind === 'tsar_arrow' || p.kind === 'tsar_icicle') {
+                    if (p.kind === 'tsar_lance' || p.kind === 'tsar_patch' || p.kind === 'tsar_rune' || p.kind === 'tsar_arrow' || p.kind === 'tsar_icicle' || p.kind === 'tsar_pillar') {
                         const owner = fighters[p.owner];
                         const target = fighters[1 - p.owner];
                         const targetLive = target && target.invulnFrames <= 0 &&
@@ -20781,6 +21324,12 @@
                                 p.hitSet[target.index] = 1;
                                 if (!p.pierce) { projectiles.splice(i, 1); continue; }
                             }
+                            if (p.stopY && p.y >= p.stopY) {
+                                addShockwave(p.x, p.stopY, '#a5f3fc', 46, 9);
+                                spawnParticles(p.x, p.stopY - 4, '#e0f2fe', 8, 5, 3, 12, { glow: true, angle: -Math.PI / 2, spread: 0.9 });
+                                projectiles.splice(i, 1);
+                                continue;
+                            }
                             if (p.life <= 0 || p.x < -1500 || p.x > 1500 || p.y > 1000) {
                                 spawnParticles(p.x, p.y, '#a5f3fc', 6, 4, 2.6, 10, { glow: true });
                                 projectiles.splice(i, 1);
@@ -20790,6 +21339,38 @@
                         }
 
                         // ---- JUDGMENT OF THE FALLING ICICLE ----
+                        if (p.kind === 'tsar_pillar') {
+                            p.life--;
+                            if (p.warn > 0) {
+                                p.warn--;
+                                if (frameCount % 3 === 0) spawnParticles(p.x + (Math.random() - 0.5) * 70, p.groundY - 4,
+                                    '#a5f3fc', 1, 1.4, 3, 10, { glow: true, angle: -Math.PI / 2, spread: 0.5 });
+                                if (p.warn === 0) {
+                                    SoundFX.play('ice'); SoundFX.play('heavy_hit');
+                                    triggerShake(16, 18); triggerImpact(p.x, p.groundY - 60, 8);
+                                    hitstopFrames = Math.max(hitstopFrames, 6);
+                                    screenFlash('255, 255, 255', 8, 0.3);
+                                    addShockwave(p.x, p.groundY - 6, '#ffffff', 260, 18);
+                                    addShockwave(p.x, p.groundY - 6, '#7dd3fc', 190, 14);
+                                    spawnDebris(p.x, p.groundY - 6, '#bae6fd', 16, 9);
+                                    if (owner && targetLive && Math.abs(target.x - p.x) < 78 &&
+                                        target.y > p.groundY - 420) {
+                                        applyHit(owner, target, { dmg: p.dmg, bkb: p.bkb, kbg: p.kbg, angle: p.angle, heavy: true },
+                                            target.x, target.y - 44);
+                                        target.chillTimer = Math.max(target.chillTimer || 0, p.chillFrames);
+                                    }
+                                }
+                            } else {
+                                p.grow = Math.min(1, p.grow + 0.2);
+                                if (frameCount % 3 === 0) spawnParticles(p.x + (Math.random() - 0.5) * 60,
+                                    p.groundY - 40 - Math.random() * 300, '#e0f2fe', 1, (Math.random() - 0.5) * 3, -1, 3, 16, { glow: true });
+                            }
+                            if (p.life <= 0) {
+                                spawnParticles(p.x, p.groundY - 150, '#e0f2fe', 20, 8, 5, 20, { glow: true, spread: Math.PI * 2 });
+                                projectiles.splice(i, 1); continue;
+                            }
+                            continue;
+                        }
                         if (p.kind === 'tsar_icicle') {
                             p.life--;
                             if (p.warn > 0) {
@@ -24117,6 +24698,7 @@
                 if (st.smashBall) {
                     drawSmashBall(st.smashBall, st.frameCount);
                 }
+                drawMapFx(st.frameCount);
 
                 // 5. Ghost afterimage trails (rendered under the live fighter)
                 (st.afterimages || []).forEach((ai) => drawAfterimageGhost(ai));
@@ -26982,24 +27564,219 @@
                     ctx.fill();
                 }
 
-                // --- Impact frames: hard white flashes on the two key beats ---
-                const impact = (t < 2) || (t > 44 && t < 47) || (t > 78 && t < 80);
-                if (impact) {
-                    ctx.globalAlpha = 0.5;
-                    ctx.globalCompositeOperation = 'source-over';
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillRect(0, 0, w, h);
-                    ctx.globalAlpha = 0.9;
-                    ctx.fillStyle = col;
-                    for (let i = 0; i < 7; i++) {
-                        const ang = i * 0.9 + t;
-                        ctx.save();
-                        ctx.translate(cx, cy);
-                        ctx.rotate(ang);
-                        ctx.fillRect(-2, -h * 0.5, 3 + (i % 2) * 2, h);
-                        ctx.restore();
-                    }
+                // --- Impact frames: only when the ult actually connects, plus per-character art moments ---
+                const hitAge = st.frameCount - (f.fsHitFrame === undefined ? -999 : f.fsHitFrame);
+                const hitBurst = hitAge >= 0 && hitAge < 8;
+                const IFART = {
+                    fleetway: [[20, 28, 'laugh'], [50, 58, 'fire']],
+                    tsarista: [[18, 26, 'crown'], [40, 48, 'frost']],
+                    sans: [[22, 30, 'skull']],
+                    gojo: [[22, 30, 'sixeyes']],
+                    sasuke: [[22, 30, 'sharingan']]
+                };
+                const artSlot = (IFART[f.charId] || []).find((s) => t >= s[0] && t < s[1]);
+                const foeI = (st.fighters || []).find((x) => x !== f && x.state !== 'KO');
+                const cam = st.camera || { x: 0, y: 0, zoom: 1 };
+                const zt = (cam.zoom || 1) * (1 + (cam.punch || 0)) * ((typeof SZFX !== 'undefined' && SZFX.zoom) || 1);
+                let ix = cx, iy = cy;
+                if (foeI) {
+                    ix = (foeI.x - cam.x) * zt + w * 0.5;
+                    iy = (foeI.y - 46 - cam.y) * zt + h * 0.54;
                 }
+                const rays = (ox, oy, ang0, n, c1, c2, seed0, len) => {
+                    let sd = seed0;
+                    const rr = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+                    const reach = Math.hypot(w, h);
+                    for (let i = 0; i < n; i++) {
+                        const a = ang0 + (i / n) * Math.PI * 2 + (rr() - 0.5) * 0.04;
+                        const inner = 20 + rr() * h * 0.12;
+                        const outer = reach * len * (0.45 + rr() * 0.55);
+                        const wd = 0.004 + rr() * 0.016;
+                        ctx.fillStyle = i % 3 === 0 ? c2 : c1;
+                        ctx.beginPath();
+                        ctx.moveTo(ox + Math.cos(a) * inner, oy + Math.sin(a) * inner);
+                        ctx.lineTo(ox + Math.cos(a - wd) * outer, oy + Math.sin(a - wd) * outer);
+                        ctx.lineTo(ox + Math.cos(a + wd) * outer, oy + Math.sin(a + wd) * outer);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                };
+                const drawArt = (kind, k) => {
+                    const m = Math.min(w, h);
+                    ctx.save();
+                    if (kind === 'laugh') {
+                        ctx.fillStyle = '#0a0204'; ctx.fillRect(0, 0, w, h);
+                        rays(w * 0.5, h * 0.5, k * 0.2, 120, '#7f1d1d', '#fde047', 77 + Math.floor(k * 9), 1);
+                        ctx.translate(w * 0.5, h * 0.52);
+                        const sc = m / 520 * (1 + Math.sin(k * 40) * 0.04 + k * 0.25);
+                        ctx.scale(sc, sc);
+                        ctx.fillStyle = '#000';
+                        for (let i = 0; i < 9; i++) {
+                            const a = -Math.PI + (i / 8) * Math.PI;
+                            ctx.beginPath();
+                            ctx.moveTo(Math.cos(a - 0.14) * 150, Math.sin(a - 0.14) * 150 - 20);
+                            ctx.lineTo(Math.cos(a) * 270, Math.sin(a) * 270 - 20);
+                            ctx.lineTo(Math.cos(a + 0.14) * 150, Math.sin(a + 0.14) * 150 - 20);
+                            ctx.closePath(); ctx.fill();
+                        }
+                        ctx.beginPath(); ctx.ellipse(0, 0, 170, 160, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#ef4444';
+                        for (const s of [-1, 1]) {
+                            ctx.beginPath();
+                            ctx.moveTo(s * 30, -62); ctx.lineTo(s * 108, -34 - s * 0); ctx.lineTo(s * 100, -6); ctx.lineTo(s * 28, -30);
+                            ctx.closePath(); ctx.fill();
+                        }
+                        const jaw = 30 + Math.abs(Math.sin(k * 36)) * 34;
+                        ctx.fillStyle = '#fff';
+                        ctx.beginPath(); ctx.moveTo(-120, 40); ctx.quadraticCurveTo(0, 40 + jaw * 2.2, 120, 40);
+                        ctx.quadraticCurveTo(0, 20, -120, 40); ctx.fill();
+                        ctx.fillStyle = '#000';
+                        for (let i = -4; i <= 4; i++) { ctx.fillRect(i * 24 - 1.5, 44, 3, jaw * 0.9); }
+                        ctx.fillStyle = '#fde047';
+                        ctx.font = '900 ' + Math.round(70) + 'px "Chakra Petch", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('HA HA HA', Math.sin(k * 60) * 6, 230);
+                    } else if (kind === 'fire') {
+                        const g = ctx.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#1a0302'); g.addColorStop(0.55, '#b91c1c'); g.addColorStop(1, '#fbbf24');
+                        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+                        let sd = 4242;
+                        const rr = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+                        for (let i = 0; i < 46; i++) {
+                            const bx = rr() * w, hh = h * (0.35 + rr() * 0.6), ww = 26 + rr() * 60;
+                            const sway = Math.sin(k * 30 + i) * 14;
+                            ctx.fillStyle = i % 3 === 0 ? '#fde047' : (i % 3 === 1 ? '#f97316' : '#ef4444');
+                            ctx.beginPath();
+                            ctx.moveTo(bx - ww, h);
+                            ctx.quadraticCurveTo(bx - ww * 0.2 + sway, h - hh * 0.5, bx + sway * 1.6, h - hh);
+                            ctx.quadraticCurveTo(bx + ww * 0.2 + sway, h - hh * 0.5, bx + ww, h);
+                            ctx.closePath(); ctx.fill();
+                        }
+                        ctx.translate(w * 0.5, h * 0.62);
+                        const sc = m / 560;
+                        ctx.scale(sc, sc);
+                        ctx.fillStyle = '#000';
+                        for (let i = 0; i < 7; i++) {
+                            const a = Math.PI + 0.35 + i * 0.34;
+                            ctx.beginPath();
+                            ctx.moveTo(Math.cos(a - 0.12) * 40, Math.sin(a - 0.12) * 40 - 80);
+                            ctx.lineTo(Math.cos(a) * 150, Math.sin(a) * 150 - 80);
+                            ctx.lineTo(Math.cos(a + 0.12) * 40, Math.sin(a + 0.12) * 40 - 80);
+                            ctx.closePath(); ctx.fill();
+                        }
+                        ctx.beginPath(); ctx.ellipse(0, -80, 60, 58, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillRect(-46, -30, 92, 160);
+                        ctx.fillStyle = '#fff7cc';
+                        for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * 24, -86, 9, 5, s * 0.3, 0, Math.PI * 2); ctx.fill(); }
+                    } else if (kind === 'crown' || kind === 'frost') {
+                        ctx.fillStyle = '#04101c'; ctx.fillRect(0, 0, w, h);
+                        rays(w * 0.5, h * 0.45, k, 100, '#0e7490', '#e0f2fe', 31 + Math.floor(k * 7), 1);
+                        ctx.translate(w * 0.5, h * 0.48);
+                        const sc = m / 520 * (1 + k * 0.2);
+                        ctx.scale(sc, sc);
+                        ctx.strokeStyle = '#e0f2fe'; ctx.fillStyle = '#e0f2fe'; ctx.lineWidth = 6;
+                        if (kind === 'crown') {
+                            ctx.beginPath();
+                            ctx.moveTo(-120, 60); ctx.lineTo(-120, -40); ctx.lineTo(-60, 10); ctx.lineTo(0, -90);
+                            ctx.lineTo(60, 10); ctx.lineTo(120, -40); ctx.lineTo(120, 60); ctx.closePath();
+                            ctx.fill();
+                            ctx.fillStyle = '#04101c';
+                            ctx.beginPath(); ctx.arc(0, 10, 18, 0, Math.PI * 2); ctx.fill();
+                        } else {
+                            for (let i = 0; i < 6; i++) {
+                                ctx.save(); ctx.rotate(i * Math.PI / 3 + k * 0.6);
+                                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -190); ctx.stroke();
+                                ctx.beginPath(); ctx.moveTo(0, -110); ctx.lineTo(-40, -150); ctx.moveTo(0, -110); ctx.lineTo(40, -150); ctx.stroke();
+                                ctx.restore();
+                            }
+                        }
+                    } else if (kind === 'skull') {
+                        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
+                        rays(w * 0.5, h * 0.5, 0, 110, '#0b3a66', '#ffffff', 55 + Math.floor(k * 9), 1);
+                        ctx.translate(w * 0.5, h * 0.5);
+                        const sc = m / 520 * (1 + k * 0.25);
+                        ctx.scale(sc, sc);
+                        ctx.fillStyle = '#fff';
+                        ctx.beginPath(); ctx.ellipse(0, -10, 150, 130, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#000';
+                        ctx.beginPath(); ctx.ellipse(-55, -20, 36, 44, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.beginPath(); ctx.ellipse(55, -20, 36, 44, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = (Math.floor(k * 20) % 2) ? '#38bdf8' : '#facc15';
+                        ctx.beginPath(); ctx.arc(55, -20, 14, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#000';
+                        ctx.beginPath(); ctx.moveTo(0, 20); ctx.lineTo(-14, 52); ctx.lineTo(14, 52); ctx.fill();
+                    } else if (kind === 'sixeyes') {
+                        ctx.fillStyle = '#05010c'; ctx.fillRect(0, 0, w, h);
+                        rays(w * 0.5, h * 0.5, 0, 110, '#4c1d95', '#38bdf8', 91 + Math.floor(k * 9), 1);
+                        ctx.translate(w * 0.5, h * 0.5);
+                        const sc = m / 520 * (1 + k * 0.3);
+                        ctx.scale(sc, sc);
+                        for (const [ex, col2] of [[-90, '#7dd3fc'], [90, '#7dd3fc']]) {
+                            ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, 0, 80, 46, 0, 0, Math.PI * 2); ctx.fill();
+                            ctx.fillStyle = col2; ctx.beginPath(); ctx.arc(ex, 0, 34, 0, Math.PI * 2); ctx.fill();
+                            ctx.fillStyle = '#0b1230'; ctx.beginPath(); ctx.arc(ex, 0, 14, 0, Math.PI * 2); ctx.fill();
+                        }
+                    } else if (kind === 'sharingan') {
+                        ctx.fillStyle = '#0a0000'; ctx.fillRect(0, 0, w, h);
+                        rays(w * 0.5, h * 0.5, 0, 110, '#7f1d1d', '#fca5a5', 13 + Math.floor(k * 9), 1);
+                        ctx.translate(w * 0.5, h * 0.5);
+                        const sc = m / 520 * (1 + k * 0.3);
+                        ctx.scale(sc, sc);
+                        ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(0, 0, 150, 0, Math.PI * 2); ctx.fill();
+                        ctx.strokeStyle = '#000'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, 90, 0, Math.PI * 2); ctx.stroke();
+                        ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill();
+                        for (let i = 0; i < 3; i++) {
+                            ctx.save(); ctx.rotate(i * 2.094 + k * 3);
+                            ctx.beginPath(); ctx.ellipse(0, -90, 18, 30, 0, 0, Math.PI * 2); ctx.fill();
+                            ctx.restore();
+                        }
+                    }
+                    ctx.restore();
+                };
+                if (artSlot) {
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.globalAlpha = 1;
+                    const kk = (t - artSlot[0]) / (artSlot[1] - artSlot[0]);
+                    ctx.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
+                    drawArt(artSlot[2], kk);
+                    ctx.restore();
+                } else if (hitBurst) {
+                    const ag = hitAge;
+                    const inv = (ag % 2 === 0);
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.globalAlpha = 1;
+                    ctx.fillStyle = inv ? '#ffffff' : '#05060a';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.translate(ix, iy);
+                    ctx.rotate((ag - 3) * 0.035);
+                    ctx.scale(1 + ag * 0.05, 1 + ag * 0.05);
+                    ctx.translate(-ix, -iy);
+                    const n = 150;
+                    const reach = Math.hypot(w, h);
+                    let seed = 1337 + ag * 97;
+                    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+                    for (let i = 0; i < n; i++) {
+                        const a = (i / n) * Math.PI * 2 + (rnd() - 0.5) * 0.04;
+                        const inner = 24 + ag * 10 + rnd() * h * 0.14;
+                        const outer = reach * (0.45 + rnd() * 0.55);
+                        const wd = 0.004 + rnd() * 0.016;
+                        ctx.fillStyle = inv ? col : (i % 3 === 0 ? col : '#ffffff');
+                        ctx.beginPath();
+                        ctx.moveTo(ix + Math.cos(a) * inner, iy + Math.sin(a) * inner);
+                        ctx.lineTo(ix + Math.cos(a - wd) * outer, iy + Math.sin(a - wd) * outer);
+                        ctx.lineTo(ix + Math.cos(a + wd) * outer, iy + Math.sin(a + wd) * outer);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                    ctx.fillStyle = inv ? '#ffffff' : '#05060a';
+                    ctx.beginPath();
+                    ctx.arc(ix, iy, 10 + ag * 5 + rnd() * 10, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
                 ctx.globalCompositeOperation = 'source-over';
 
                 if (f.charId === 'subaru') drawSubaruCinematic(f, t, w, h);
@@ -29505,6 +30282,52 @@
                 ctx.restore();
             }
 
+            function drawMapFx(frame) {
+                const M = window.__MAPFX;
+                if (!M || !M.items.length) return;
+                ctx.save();
+                for (const o of M.items) {
+                    if (o.type === 'strike') {
+                        if (o.warn > 0) {
+                            const p = 1 - o.warn / 55;
+                            ctx.globalAlpha = 0.35 + 0.4 * Math.abs(Math.sin(frame * 0.3));
+                            ctx.strokeStyle = '#ef4444';
+                            ctx.lineWidth = 3;
+                            ctx.beginPath();
+                            ctx.ellipse(o.x, o.y + 2, 62 * (0.6 + p * 0.4), 12, 0, 0, Math.PI * 2);
+                            ctx.stroke();
+                            ctx.globalAlpha = 0.12 + p * 0.2;
+                            ctx.fillStyle = '#fca5a5';
+                            ctx.fillRect(o.x - 4 - p * 8, o.y - 460, 8 + p * 16, 460);
+                        } else if (o.warn < 0 && o.life > 55) {
+                            const k = (o.life - 55) / 20;
+                            ctx.globalAlpha = Math.max(0, k);
+                            ctx.globalCompositeOperation = 'lighter';
+                            const g = ctx.createLinearGradient(o.x - 60, 0, o.x + 60, 0);
+                            g.addColorStop(0, 'rgba(249,115,22,0)');
+                            g.addColorStop(0.5, 'rgba(255,255,255,1)');
+                            g.addColorStop(1, 'rgba(249,115,22,0)');
+                            ctx.fillStyle = g;
+                            ctx.fillRect(o.x - 60, o.y - 700, 120, 700);
+                            ctx.globalCompositeOperation = 'source-over';
+                        }
+                    } else if (o.type === 'orb') {
+                        const col = o.kind === 'heal' ? '#34d399' : (o.kind === 'power' ? '#f97316' : '#60a5fa');
+                        const pulse = 1 + Math.sin(frame * 0.1 + o.ph) * 0.12;
+                        ctx.globalAlpha = o.life < 120 ? 0.4 + 0.4 * Math.sin(frame * 0.5) : 1;
+                        ctx.shadowColor = col; ctx.shadowBlur = 22;
+                        ctx.fillStyle = col;
+                        ctx.beginPath(); ctx.arc(o.x, o.y, 15 * pulse, 0, Math.PI * 2); ctx.fill();
+                        ctx.shadowBlur = 0;
+                        ctx.fillStyle = '#fff';
+                        ctx.font = '800 15px "Chakra Petch", sans-serif';
+                        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                        ctx.fillText(o.kind === 'heal' ? '+' : (o.kind === 'power' ? 'P' : 'G'), o.x, o.y + 1);
+                    }
+                }
+                ctx.restore();
+            }
+
             function drawSmashBall(sb, frame) {
                 const spin = sb.spin || 0;
                 ctx.save();
@@ -31075,6 +31898,43 @@
                     ctx.translate(0, 42);
                 }
 
+                if (f.charId === 'fleetway' && f.state === 'FINAL_SMASH' && f.fwRage > 0) {
+                    const rg = f.fwRage;
+                    ctx.translate((Math.random() - 0.5) * 3.2 * rg, (Math.random() - 0.5) * 2.4 * rg);
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'lighter';
+                    const pr = 56 + rg * 46 + Math.sin(frame * 0.5) * 5;
+                    const ag = ctx.createRadialGradient(0, -50, 6, 0, -50, pr);
+                    ag.addColorStop(0, 'rgba(255, 90, 60, ' + (0.45 * rg).toFixed(2) + ')');
+                    ag.addColorStop(0.55, 'rgba(239, 68, 68, ' + (0.26 * rg).toFixed(2) + ')');
+                    ag.addColorStop(1, 'rgba(239, 68, 68, 0)');
+                    ctx.fillStyle = ag;
+                    ctx.beginPath();
+                    ctx.arc(0, -50, pr, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                    // anger mark popping over his head
+                    ctx.save();
+                    const pop = 1 + Math.sin(frame * 0.6) * 0.18;
+                    ctx.translate(16, -108);
+                    ctx.scale(pop * (0.6 + rg * 0.6), pop * (0.6 + rg * 0.6));
+                    ctx.strokeStyle = '#ef4444';
+                    ctx.lineWidth = 2.6;
+                    ctx.lineCap = 'round';
+                    for (let q = 0; q < 4; q++) {
+                        const sx = (q % 2 ? 1 : -1), sy = (q < 2 ? 1 : -1);
+                        ctx.beginPath();
+                        ctx.moveTo(sx * 2, sy * 2);
+                        ctx.quadraticCurveTo(sx * 2, sy * 6, sx * 7, sy * 7);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                }
+                if (f.tsTwirl && f.charId === 'tsarista' && f.currentMove === 'up_special') {
+                    ctx.translate(0, -42);
+                    ctx.rotate(f.tsTwirl);
+                    ctx.translate(0, 42);
+                }
                 ctx.translate(0, pose.hipY);
                 ctx.rotate(pose.bodyTilt);
 
@@ -31164,6 +32024,7 @@
                 }
                 if (f.charId === 'david' && f.davidMech > 0) drawDavidMech(f, frame);
                 if (f.charId === 'tsarista') drawTsaristaAura(f, frame);
+                if (f.charId === 'fleetway') drawFleetwayEmeralds(f, frame);
                 if (f.charId === 'david' && (f.sandyActive || f.sandyRecharge > 0)) drawSandyGauge(f, frame);
 
                 // 6. Front Arm (bendDir = +1 so elbow points down/back instead of jutting the shoulder!)
@@ -31183,7 +32044,7 @@
 
                 // 7. Signature Weapons & Hand Energy
                 if (f.charId === 'tsarista') drawTsaristaScepter(f, frontArmIk, pose, frame);
-                if (f.charId === 'tsarista') drawTsaristaBow(f, frontArmIk, pose, frame);
+                if (f.charId === 'tsarista') { drawTsaristaBow(f, frontArmIk, pose, frame); if (frontArmIk) f.tsBowHand = { x: frontArmIk.ex * flipX + 8 * f.facing, y: frontArmIk.ey + (pose.hipY || 0) }; }
                 drawFighterHandProps(f, frontArmIk, backArmIk, pose, frame);
 
                 ctx.restore();
@@ -41199,9 +42060,17 @@
                 if ((f.sovMode || 0) <= 0 && f.currentMove !== 'tsar_bowshot') return;
                 if (f.state === 'FINAL_SMASH') return;
                 const t = frame || 0;
-                const ang = (pose && typeof pose.swordAngle === 'number') ? pose.swordAngle : 0;
+                let ang = (pose && typeof pose.swordAngle === 'number') ? pose.swordAngle : 0;
                 const hx = frontArmIk.ex, hy = frontArmIk.ey;
                 let draw = 0.25;
+                if (f.currentMove === 'up_special' && (f.sovMode || 0) > 0) {
+                    const us = f.stateFrame || 0;
+                    const aim = Math.min(1, Math.max(0, (us - 20) / 14));
+                    ang = ang * (1 - aim) + 0.9 * aim;
+                    if (us < 36) draw = 0.2 + Math.min(1, us / 36) * 0.8;
+                    else if (us < 58) { const ph = (us - 36) % 4; draw = ph < 1 ? 0.12 : Math.min(1, ph / 3); }
+                    else draw = 0.2;
+                }
                 if (f.currentMove === 'tsar_bowshot') draw = 0.62;
                 else if (f.currentMove === 'side_special') {
                     const ct = f.bowCinemaT || 0;
@@ -41541,10 +42410,75 @@
             }
 
             /** The Frostbite aura: faint mist, then a crystal halo at full gauge. */
+            function drawFleetwayEmeralds(f, frame) {
+                const t = frame || 0;
+                const rage = (f.state === 'FINAL_SMASH' && f.fwRage) ? f.fwRage : 0;
+                const cols = ['#ef4444', '#3b82f6', '#22c55e', '#facc15', '#e5e7eb', '#a855f7', '#22d3ee'];
+                const spd = 0.018 + rage * 0.05;
+                const rad = 40 + rage * 12;
+                const items = [];
+                for (let i = 0; i < 7; i++) {
+                    const a = t * spd + (i / 7) * Math.PI * 2;
+                    items.push({ i, a, z: Math.sin(a) });
+                }
+                items.sort((p, q) => p.z - q.z);
+                ctx.save();
+                for (const it of items) {
+                    const px = Math.cos(it.a) * rad;
+                    const py = -54 + Math.sin(it.a) * rad * 0.28 - 4 * Math.sin(t * 0.05 + it.i);
+                    const sc = 0.8 + (it.z + 1) * 0.22;
+                    const c = rage > 0.4 && it.i % 2 ? '#ef4444' : cols[it.i];
+                    ctx.globalAlpha = 0.55 + (it.z + 1) * 0.22;
+                    ctx.shadowColor = c;
+                    ctx.shadowBlur = 8 + rage * 10;
+                    ctx.fillStyle = c;
+                    ctx.beginPath();
+                    ctx.moveTo(px, py - 4.4 * sc);
+                    ctx.lineTo(px + 3.2 * sc, py - 1.2 * sc);
+                    ctx.lineTo(px + 2.2 * sc, py + 3.6 * sc);
+                    ctx.lineTo(px - 2.2 * sc, py + 3.6 * sc);
+                    ctx.lineTo(px - 3.2 * sc, py - 1.2 * sc);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+                    ctx.beginPath();
+                    ctx.arc(px - 0.8 * sc, py - 1.6 * sc, 0.9 * sc, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
             function drawTsaristaAura(f, frame) {
                 const fr = Math.max(0, Math.min(100, f.frost || 0));
                 const t = frame || 0;
                 const cy = -52;
+                if ((f.sovMode || 0) > 0 && f.state !== 'FINAL_SMASH') {
+                    // Sovereign Cryo Mode: a floating crystal crown over her head
+                    ctx.save();
+                    ctx.translate(0, -112 + Math.sin(t * 0.06) * 2);
+                    ctx.globalAlpha = 0.85;
+                    ctx.fillStyle = 'rgba(224, 242, 254, 0.9)';
+                    ctx.strokeStyle = 'rgba(56, 189, 248, 0.9)';
+                    ctx.lineWidth = 1;
+                    for (let i = -2; i <= 2; i++) {
+                        const hgt = 12 - Math.abs(i) * 3;
+                        ctx.beginPath();
+                        ctx.moveTo(i * 6 - 3, 0);
+                        ctx.lineTo(i * 6, -hgt);
+                        ctx.lineTo(i * 6 + 3, 0);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+                    ctx.globalCompositeOperation = 'lighter';
+                    ctx.globalAlpha = 0.25 + 0.15 * Math.sin(t * 0.1);
+                    ctx.fillStyle = '#a5f3fc';
+                    ctx.beginPath();
+                    ctx.ellipse(0, -4, 22, 9, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
                 ctx.save();
                 ctx.globalCompositeOperation = 'lighter';
                 // base mist, always a little cold
@@ -49064,6 +49998,32 @@
                         ctx.lineTo(px + 4.4, -wid * 0.88);
                         ctx.closePath();
                         ctx.fill();
+                    }
+                    ctx.restore();
+                    return;
+                }
+
+                if (p.kind === 'tsar_pillar') {
+                    const gy = p.groundY, H = 330 * p.grow, W = 46;
+                    ctx.save();
+                    if (p.warn > 0) {
+                        ctx.strokeStyle = 'rgba(165,243,252,0.8)'; ctx.lineWidth = 2;
+                        ctx.beginPath(); ctx.ellipse(p.x, gy + 4, 70, 15, 0, 0, Math.PI * 2); ctx.stroke();
+                    } else {
+                        ctx.globalAlpha = Math.min(1, p.life / 24);
+                        const g = ctx.createLinearGradient(p.x - W, 0, p.x + W, 0);
+                        g.addColorStop(0, '#7dd3fc'); g.addColorStop(0.45, '#f0f9ff'); g.addColorStop(1, '#38bdf8');
+                        ctx.fillStyle = g; ctx.shadowColor = '#a5f3fc'; ctx.shadowBlur = 24;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x - W, gy); ctx.lineTo(p.x - W * 0.8, gy - H * 0.7);
+                        ctx.lineTo(p.x - W * 0.25, gy - H); ctx.lineTo(p.x + W * 0.35, gy - H * 0.92);
+                        ctx.lineTo(p.x + W * 0.85, gy - H * 0.6); ctx.lineTo(p.x + W, gy);
+                        ctx.closePath(); ctx.fill();
+                        ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x - W * 0.3, gy); ctx.lineTo(p.x - W * 0.15, gy - H * 0.9);
+                        ctx.moveTo(p.x + W * 0.35, gy); ctx.lineTo(p.x + W * 0.2, gy - H * 0.8);
+                        ctx.stroke();
                     }
                     ctx.restore();
                     return;
@@ -58384,6 +59344,34 @@
                 if (randomRollLock) { endRandomRoll(); document.querySelectorAll('.roll-on').forEach((el) => el.classList.remove('roll-on')); }
             };
 
+
+            function runRoulette(cards, pickCard, finish, slotPrefix) {
+                const pool = cards.filter((c) => c && c.id !== slotPrefix + '_random');
+                const pi = Math.max(0, pool.indexOf(pickCard));
+                // a path that circles the grid a couple of times and lands exactly on the pick
+                const laps = 2;
+                const total = laps * pool.length + ((pi - 0 + pool.length) % pool.length) + 1;
+                let step = 0;
+                const tick = () => {
+                    pool.forEach((c) => c.classList.remove('roll-on'));
+                    const c = pool[step % pool.length];
+                    c.classList.add('roll-on');
+                    try { SoundFX.play('hit_light'); } catch (e) { }
+                    step++;
+                    if (step < total) {
+                        const remain = total - step;
+                        const delay = remain < 8 ? 90 + (8 - remain) * 38 : 42;
+                        setTimeout(tick, delay);
+                    } else {
+                        setTimeout(() => {
+                            pool.forEach((x) => x.classList.remove('roll-on'));
+                            finish();
+                        }, 420);
+                    }
+                };
+                tick();
+            }
+
             function buildRosterCards() {
                 const grid = document.getElementById('rosterGrid');
                 grid.innerHTML = '';
@@ -58435,29 +59423,14 @@
                     const art = rnd.querySelector('.ui3-random-art');
                     if (art) art.classList.add('is-rolling');
                     SoundFX.play('teleport');
-                    let step = 0;
-                    let elapsed = 0;
-                    const total = 980;
-                    const tick = () => {
-                        cards.forEach((c) => c.classList.remove('roll-on'));
-                        // never let the wheel land on the RANDOM tile itself
-                        const c = cards[step % cards.length];
-                        if (c && c.id !== 'charCard_random') c.classList.add('roll-on');
-                        step++;
-                        elapsed += 60;
-                        if (elapsed < total) {
-                            setTimeout(tick, 60 + Math.round((elapsed / total) * 85));
-                        } else {
-                            cards.forEach((c) => c.classList.remove('roll-on'));
-                            if (art) art.classList.remove('is-rolling');
-                            delete rnd.dataset.rolling;
-                            endRandomRoll();
-                            handleSelectCharacter(pick);
-                            SoundFX.play('smash_hit');
-                            toast('Random fighter: ' + ROSTER[pick].name.toUpperCase());
-                        }
-                    };
-                    tick();
+                    runRoulette(cards, document.getElementById('charCard_' + pick), () => {
+                        if (art) art.classList.remove('is-rolling');
+                        delete rnd.dataset.rolling;
+                        endRandomRoll();
+                        handleSelectCharacter(pick);
+                        SoundFX.play('smash_hit');
+                        toast('Random fighter: ' + ROSTER[pick].name.toUpperCase());
+                    }, 'charCard');
                 };
                 grid.appendChild(rnd);
             }
@@ -58736,32 +59709,17 @@
                     const art = rCard.querySelector('.ui3-random-art');
                     if (art) art.classList.add('is-rolling');
                     SoundFX.play('teleport');
-                    let step = 0;
-                    let elapsed = 0;
-                    const total = 980;
-                    const tick = () => {
-                        cards.forEach((c) => c.classList.remove('roll-on'));
-                        // the RANDOM tile is never part of the wheel
-                        const c = cards[step % cards.length];
-                        if (c && c.id !== 'stageCard_random') c.classList.add('roll-on');
-                        step++;
-                        elapsed += 60;
+                    runRoulette(cards, document.getElementById('stageCard_' + pick), () => {
                         document.querySelectorAll('.ui3-stage').forEach(el => el.classList.remove('active'));
-                        if (elapsed < total) {
-                            setTimeout(tick, 60 + Math.round((elapsed / total) * 85));
-                        } else {
-                            cards.forEach((c) => c.classList.remove('roll-on'));
-                            if (art) art.classList.remove('is-rolling');
-                            delete rCard.dataset.rolling;
-                            endRandomRoll();
-                            Game.setStageId(pick);
-                            rCard.classList.add('active');
-                            SoundFX.play('smash_hit');
-                            toast('Random stage: ' + STAGES[pick].name.toUpperCase());
-                            if (Game.getMode() === 'ONLINE' && Net.getRole() === 'HOST') syncOnlineLobby();
-                        }
-                    };
-                    tick();
+                        if (art) art.classList.remove('is-rolling');
+                        delete rCard.dataset.rolling;
+                        endRandomRoll();
+                        Game.setStageId(pick);
+                        rCard.classList.add('active');
+                        SoundFX.play('smash_hit');
+                        toast('Random stage: ' + STAGES[pick].name.toUpperCase());
+                        if (Game.getMode() === 'ONLINE' && Net.getRole() === 'HOST') syncOnlineLobby();
+                    }, 'stageCard');
                 };
                 grid.appendChild(rCard);
             }
@@ -61788,6 +62746,51 @@
             transition: transform 0.18s cubic-bezier(.2, .8, .3, 1), box-shadow 0.22s ease, filter 0.2s ease, opacity 0.24s ease;
         }
     </style>
+    <script id="mapfx-js">
+        window.__MAPFX = window.__MAPFX || { hazards: false, buffs: false, items: [], hazT: 300, buffT: 420 };
+        window.__setMapFx = function (k, v, btn) {
+            window.__MAPFX[k] = !!v;
+            if (btn && btn.parentElement) Array.prototype.forEach.call(btn.parentElement.querySelectorAll('.diff-pill'), function (b) { b.classList.toggle('active', b === btn); });
+        };
+    </script>
+    <script id="cs-polish-js">
+        (function () {
+            var q = '', series = 'ALL';
+            function cards() { return Array.prototype.slice.call(document.querySelectorAll('#rosterGrid .ui3-char:not(.ui3-char-random)')); }
+            function apply() {
+                var n = 0, list = cards();
+                list.forEach(function (c) {
+                    var id = c.id.replace('charCard_', ''), s = (window.ROSTER || {})[id] || {};
+                    var hay = ((s.name || '') + ' ' + (s.series || '')).toLowerCase();
+                    var ok = (!q || hay.indexOf(q) > -1) && (series === 'ALL' || s.series === series);
+                    c.classList.toggle('cs-hide', !ok); if (ok) n++;
+                });
+                var ct = document.getElementById('csCount'); if (ct) ct.textContent = n + ' / ' + list.length + ' FIGHTERS';
+            }
+            function build() {
+                var grid = document.getElementById('rosterGrid'); if (!grid || !window.ROSTER) return;
+                cards().forEach(function (c, i) {
+                    c.style.setProperty('--i', Math.min(i, 40)); c.tabIndex = 0;
+                    if (!c._kb) { c._kb = 1; c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } }); }
+                });
+                var box = document.getElementById('csSeriesChips');
+                if (box && !box.children.length) {
+                    var set = {}; Object.values(window.ROSTER).forEach(function (r) { set[r.series] = 1; });
+                    ['ALL'].concat(Object.keys(set)).forEach(function (s) {
+                        var b = document.createElement('button'); b.type = 'button'; b.className = 'cs-schip' + (s === 'ALL' ? ' on' : ''); b.textContent = s;
+                        b.onclick = function () { series = s; Array.prototype.forEach.call(box.children, function (x) { x.classList.toggle('on', x === b); }); apply(); };
+                        box.appendChild(b);
+                    });
+                }
+                apply();
+            }
+            var inp = document.getElementById('csSearch');
+            if (inp) inp.addEventListener('input', function () { q = inp.value.trim().toLowerCase(); apply(); });
+            var grid = document.getElementById('rosterGrid');
+            if (grid) new MutationObserver(build).observe(grid, { childList: true });
+            build();
+        })();
+    </script>
 </body>
 
 </html>
