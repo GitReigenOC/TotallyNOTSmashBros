@@ -3491,7 +3491,11 @@
                         <span class="ui3-line1">TOTALLY NOT</span>
                         <span class="ui3-line2">SUPER SMASH BROS.</span>
                     </h1>
+<<<<<<< HEAD
                     <p class="ui3-tagline">Nineteen fighters. Nineteen arenas. One very legally distinct crossover.</p>
+=======
+                    <p class="ui3-tagline">Seventeen fighters. Seventeen arenas. One very legally distinct crossover.</p>
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 </div>
 
                 <div class="ui3-modes">
@@ -3553,13 +3557,18 @@
 
                 <div class="menu-options-wrap" style="margin-top:2px;">
                     <button class="ui3-btn ghost" onclick="UI.toggleHowToPlay(true)">HOW TO PLAY &amp; MOVES</button>
+<<<<<<< HEAD
                     <button class="ui3-drawer-toggle" id="patchToggleBtn" onclick="UI.togglePatches()">PATCH NOTES v25.0 ▾</button>
+=======
+                    <button class="ui3-drawer-toggle" id="patchToggleBtn" onclick="UI.togglePatches()">PATCH NOTES v15.0 ▾</button>
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 </div>
 
                 <div class="updates-panel hidden" id="updatesPanel">
                     <div class="updates-header">
                         <span class="smash-font" style="font-size:0.86rem;color:#38bdf8;letter-spacing:0.06em;">WHAT'S
                             NEW &amp; UPDATES</span>
+<<<<<<< HEAD
                         <span style="font-size:0.7rem;font-weight:700;color:#94a3b8;">PATCH v25.0</span>
                     </div>
                     <div class="updates-list">
@@ -3953,6 +3962,12 @@
                             </div>
                         </div>
                         <div class="update-item" style="flex-direction:column;gap:6px;">
+=======
+                        <span style="font-size:0.7rem;font-weight:700;color:#94a3b8;">PATCH v15.0</span>
+                    </div>
+                    <div class="updates-list">
+                        <div class="update-item" style="flex-direction:column;gap:6px;">
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                             <div class="update-item" style="flex-direction:column;gap:6px;">
                         <span class="upd-tag upd-new">v15.0 — REINHARD &amp; SATELLA JOIN THE FIGHT</span>
                         <div style="display:flex;flex-direction:column;gap:6px;">
@@ -5018,7 +5033,11 @@
                         <span class="ui3-line2">SELECT STAGE</span>
                     </h2>
                     <p class="ui3-tagline" style="font-size:0.8rem;">
+<<<<<<< HEAD
                         Eighteen battlefields — Blue Lock Hall is featured first. Judgment Hall, Blue Lock Hall and Final Valley have no bottom blast zone.
+=======
+                        Seventeen battlefields — Blue Lock Hall is featured first. Judgment Hall, Blue Lock Hall and Final Valley have no bottom blast zone.
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                     </p>
                 </div>
 
@@ -6244,6 +6263,7 @@
                 desc: 'Blue Lock\'s field general. Every normal is a kick: the ball flies out, rebounds off a body, and warps back if it misses. Direct Shot snipes, Fade Away creates space, Puzzle Reform recovers, and Dribble Counter punishes swings. Final smash installs NEL ISAGI for twenty seconds of flow, demon shots, gun volleys and a dribble-and-throw counter.',
                 ultName: 'NEL ISAGI',
                 ultSub: 'FLOW STATE · 20 SECONDS'
+<<<<<<< HEAD
             },
             fleetway: {
                 id: 'fleetway',
@@ -6280,6 +6300,8 @@
                 desc: 'The Cryo Archon. A royal zoner who fights with a scepter-glaive and the cold itself: Winter\'s Lance pierces, Rime Waltz skates in for the slash, Ascent of Snow recovers in a spiral, and Permafrost Seal plants runes that detonate underfoot. Everything she lands builds Frostbite — past half it widens her reach and chills what it touches, and at full gauge she enters Sovereign Frost. Final smash: Winter\'s Sovereign Decree.',
                 ultName: 'JUDGMENT OF THE FALLING ICICLE',
                 ultSub: 'SHATTER · IMPACT FRAMES'
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
             }
         };
 
@@ -6703,6 +6725,7 @@
                 ],
                 blastZones: { left: -900, right: 900, top: -640, bottom: 560 },
                 spawns: [{ x: -200, y: 120 }, { x: 200, y: 120 }]
+<<<<<<< HEAD
             },
             greenhill: {
                 id: 'greenhill',
@@ -6741,6 +6764,8 @@
                 ],
                 blastZones: { left: -900, right: 900, top: -640, bottom: 560 },
                 spawns: [{ x: -205, y: 120 }, { x: 205, y: 120 }]
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
             }
         };
 
@@ -8345,7 +8370,7 @@
             let p1Skin = 0;
             let p2Skin = 0;
             let p2Char = 'sans';
-            let stageId = 'shibuya';
+            let stageId = 'bluelock';
 
             /**
              * Reactive stage mood. The Pit reads this to make the crowd, torches and spikes
@@ -8809,6 +8834,8 @@
                     addShockwave(f.x, f.y - 2, 'rgba(226,232,240,0.9)', 26 + p * 46, 9 + Math.round(p * 5));
                     spawnParticles(f.x, f.y - 2, 'rgba(226,232,240,0.8)', 5 + Math.round(p * 9), 2.4 + p * 3.6, 3.4, 10 + Math.round(p * 6), { gravity: 0.18, angle: -Math.PI / 2, spread: Math.PI, drag: 0.9 });
                     spawnSparks(f.x, f.y - 3, '#cbd5e1', 3 + Math.round(p * 5), Math.PI, { speed: 4 + p * 5, spread: 0.7 });
+                    triggerShake(Math.min(8, 2 + p * 5), 7);
+                    camera.punch = Math.max(camera.punch, Math.min(0.018, 0.004 + p * 0.014));
                     SoundFX.play('land');
                 }
             }
@@ -9649,6 +9676,7 @@
             function updateFighter(f, foe) {
                 const spec = ROSTER[f.charId];
 
+<<<<<<< HEAD
                 // Fleetway's tempo prompt lives in the DOM. It must never outlive the
                 // move that opened it, whatever ended that move.
                 if (f.charId === 'fleetway' && window.__FWQ && window.__FWQ.owner === f.index &&
@@ -9656,6 +9684,8 @@
                     fwPromptClose();
                 }
 
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 // ---- ISAGI CINEMATIC: nobody else gets a turn while the scene runs ----
                 // The ult's own renderer blacks the world out, so letting the CPU keep
                 // acting underneath it read as getting beaten up during the cinematic.
@@ -9902,6 +9932,7 @@
                     spawnParticles(f.x + (Math.random() - 0.5) * 56, f.y - 26 - Math.random() * 50,
                         Math.random() < 0.5 ? '#fdba74' : '#fde68a', 1, 2.2, 3, 12, { glow: true, angle: -Math.PI / 2, spread: 0.6 });
                 }
+<<<<<<< HEAD
                 // Fleetway's hover kicks up chaos wisps under his shoes, so the
                 // levitation reads even when he is standing perfectly still.
                 if (f.charId === 'fleetway' && f.grounded && f.state !== 'FINAL_SMASH' &&
@@ -9910,6 +9941,8 @@
                         Math.random() < 0.5 ? '#fde047' : '#fbbf24', 1, 1.1, 2.6, 11,
                         { glow: true, angle: Math.PI / 2, spread: 0.9 });
                 }
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 const _rawPressed = (k) => !!inp[k] && !prev[k];
                 const justPressed = (k) => {
                     const hitNow = _rawPressed(k);
@@ -11061,6 +11094,7 @@
                 dsmash: { startup: 7, active: 11, endlag: 18, dmg: 13.8, bkb: 5.8, kbg: 0.110, angle: 30, reachX: 80, reachY: 32, offY: -18, bothSides: true, heavy: true, vfx: 'isagi_kick' }
             };
 
+<<<<<<< HEAD
             // Fleetway fights on the spin: short wind-ups, quick recovery, and every
             // strike drags a ring of gold chaos off the limb.
             CHAR_NORMALS.fleetway = {
@@ -11104,6 +11138,8 @@
                 dsmash: { startup: 10, active: 8, endlag: 22, dmg: 15.8, bkb: 6.2, kbg: 0.118, angle: 30, reachX: 88, reachY: 34, offY: -16, bothSides: true, heavy: true, vfx: 'glacier' }
             };
 
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
             /**
              * Maps the incoming input state onto a slot in CHAR_NORMALS.
              * Returns null for anyone without a bespoke moveset (they keep the shared kit).
@@ -11512,7 +11548,10 @@
                 f.stateFrame++;
                 if (m.vfx && f.stateFrame === m.startup) charMoveVfxBurst(f, m);
                 if (f.charId === 'isagi' && f.stateFrame === m.startup) spawnIsagiNormalBall(f, m);
+<<<<<<< HEAD
                 if (f.charId === 'tsarista' && f.currentMove === 'tsar_bowshot' && f.stateFrame === m.startup) spawnTsaristaBowArrow(f, m);
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 if (f.stateFrame === m.startup && f.currentMove === 'fsmash' && f.grounded) {
                     f.vx = f.facing * (5.2 + (f.smashCharge / 40) * 3.2);
                 } else if (f.currentMove === 'dash_atk') {
@@ -11561,17 +11600,25 @@
                     f.currentMove = null;
                     f.moveData = null;
                     f.smashCharge = 0;
+<<<<<<< HEAD
                     if (buf.key === 'special') triggerSpecial(f, foe, _bufferedSpecialInput(inp, buf));
+=======
+                    if (buf.key === 'special') triggerSpecial(f, foe, inp);
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                     else if (buf.key === 'heavy') triggerHeavyAttack(f, inp);
                     else triggerNormalAttack(f, inp);
                     return;
                 }
 
+<<<<<<< HEAD
                 // On-hit advantage: a move that actually connected gives back part of
                 // its own recovery, so combos route instead of stalling in endlag.
                 // Whiffed moves keep their full recovery as the punish window.
                 const _endlagScale = f.hasHitThisMove ? 0.6 : 1;
                 if (f.stateFrame >= m.startup + m.active + Math.round(m.endlag * _endlagScale)) {
+=======
+                if (f.stateFrame >= m.startup + m.active + m.endlag) {
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                     const wasRush = f.currentMove === 'dash_atk';
                     f.state = f.grounded ? 'IDLE' : 'FALL';
                     f.currentMove = null;
@@ -11619,9 +11666,13 @@
                 peppino: { neutral_special: 18, side_special: 16, up_special: 10, down_special: 20 },
                 subzero: { neutral_special: 18, side_special: 36, up_special: 10, down_special: 26 },
                 cory: { neutral_special: 58, side_special: 46, up_special: 14, down_special: 44 },
+<<<<<<< HEAD
                 subaru: { neutral_special: 40, side_special: 46, up_special: 14, down_special: 42 },
                 fleetway: { neutral_special: 24, side_special: 14, up_special: 16, down_special: 30 },
                 tsarista: { neutral_special: 26, side_special: 30, up_special: 14, down_special: 34 }
+=======
+                subaru: { neutral_special: 40, side_special: 46, up_special: 14, down_special: 42 }
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
             };
 
             SPECIAL_GATES.isagi = { neutral_special: 52, side_special: 64, up_special: 22, down_special: 58 };
@@ -13097,12 +13148,15 @@
                 else if (f.charId === 'isagi') {
                     handleIsagiSpecial(f, foe, inp, mv);
                 }
+<<<<<<< HEAD
                 else if (f.charId === 'fleetway') {
                     handleFleetwaySpecial(f, foe, inp, mv);
                 }
                 else if (f.charId === 'tsarista') {
                     handleTsaristaSpecial(f, foe, inp, mv);
                 }
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 else if (f.charId === 'david' || f.charId === 'subzero' || f.charId === 'cuphead' || f.charId === 'vergil' || f.charId === 'cory' || f.charId === 'subaru') {
                     handleModernSpecial(f, foe, inp, mv);
                 }
@@ -14713,6 +14767,7 @@
                     screenFlash('6, 4, 14', 20, 0.5);
                     SoundFX.play('gong');
                     UI.toast('WHO DO YOU BECOME?');
+<<<<<<< HEAD
                 } else if (f.charId === 'fleetway') {
                     // CHAOS BURST — he lets go of all of it at once.
                     screenFlash('253, 224, 71', 12, 0.36);
@@ -14733,6 +14788,8 @@
                     SoundFX.play('gong');
                     SoundFX.play('ice');
                     UI.toast('JUDGMENT OF THE FALLING ICICLE');
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 } else if (f.charId === 'isagi') {
                     // NEL ISAGI — a short flow-state cinematic, then a 20 second install.
                     f.isagiNel = 0;
@@ -14845,6 +14902,7 @@
             }
 
 
+<<<<<<< HEAD
             /* =========================================================
                FLEETWAY SONIC — chaos on a tempo.
                Neutral: a chargeable eye beam.
@@ -15512,12 +15570,15 @@
                 endMove(30);
             }
 
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
             /**
              * ISAGI YOICHI — a football kit first, a fighting kit second.
              * Every special keeps a visible ball identity: one football at a time,
              * long recovery, and NEL installs that change the move without turning
              * the neutral game into a projectile flood.
              */
+<<<<<<< HEAD
             /**
              * THE TSARITSA — Royal Cryo Zoner
              * ------------------------------------------------------------------
@@ -15959,6 +16020,8 @@
                 endMove(26);
             }
 
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
             function handleIsagiSpecial(f, foe, inp, mv) {
                 const sf = f.stateFrame;
                 const nel = (f.isagiNel || 0) > 0;
@@ -16228,6 +16291,7 @@
             function handleFinalSmashFrameData(f, foe) {
                 f.stateFrame++;
 
+<<<<<<< HEAD
                 if (f.charId === 'tsarista') {
                     /* ============ JUDGMENT OF THE FALLING ICICLE ============
                        1..56   she draws the sky open: scepter raised, frost sigils
@@ -16459,6 +16523,8 @@
                     }
                     return;
                 }
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
 
                 if (f.charId === 'isagi') {
                     const t = f.stateFrame;
@@ -19753,6 +19819,18 @@
             }
 
             function applyHit(attacker, defender, move, hitX, hitY) {
+                if (!attacker || !defender || !move) return;
+                if (!Number.isFinite(hitX)) hitX = defender.x;
+                if (!Number.isFinite(hitY)) hitY = defender.y - 46;
+                const safeDmg = Number.isFinite(Number(move.dmg)) ? Math.max(0, Number(move.dmg)) : 0;
+                const safeMove = {
+                    ...move,
+                    dmg: safeDmg,
+                    bkb: Number.isFinite(Number(move.bkb)) ? Number(move.bkb) : 4,
+                    kbg: Number.isFinite(Number(move.kbg)) ? Number(move.kbg) : 0.08,
+                    angle: Number.isFinite(Number(move.angle)) ? Number(move.angle) : 45
+                };
+                move = safeMove;
                 // A fighter locked in their own Final Smash cinematic cannot be interrupted by
                 // stray projectiles or assists — only the ult itself resolves the scene.
                 // Isagi's cinematic is absolute: even a missing attacker (hazard, assist,
@@ -19774,11 +19852,15 @@
                         addShockwave(defender.x, defender.y - 46, R ? '#7dd3fc' : '#a855f7', 84, 12);
                         spawnParticles(defender.x, defender.y - 46, R ? '#bae6fd' : '#c084fc', 10, 6, 3.4, 12, { glow: true });
                         spawnSparks(hitX, hitY, R ? '#e0f2fe' : '#e9d5ff', 6, Math.random() * Math.PI * 2, { speed: 6 });
+<<<<<<< HEAD
                         if (R) {
                             attacker.dmgDrain = Math.max(attacker.dmgDrain || 0, 420);
                             // Reinhard drinks the hit off his guard: blue siphon back at him
                             drainFx(defender, attacker, { color: '#7dd3fc', accent: '#e0f2fe', life: 12, width: 0.9, offY1: 46, offY2: 40 });
                         }
+=======
+                        if (R) attacker.dmgDrain = Math.max(attacker.dmgDrain || 0, 420);
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                         return;
                     }
                 }
@@ -20001,10 +20083,13 @@
                 const weightFactor = 200 / (defSpec.weight + 100);
                 const pctTerm = (defender.percent / 10) + ((defender.percent * dmg) / 20);
                 let knockback = ((pctTerm * weightFactor * 0.92) + 12) * (move.kbg * 0.78) + (move.bkb * 0.62);
+<<<<<<< HEAD
                 // archetype knockback power: bruisers launch, zoners chip
                 if (attacker && ROSTER[attacker.charId] && ROSTER[attacker.charId].kbPower) {
                     knockback *= ROSTER[attacker.charId].kbPower;
                 }
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 // Smooth percent ramp. The old hard cliff at 138% made a 134% jab
                 // feel stuck and then a 139% jab explode; this rises continuously.
                 const pctRamp = 1 + Math.max(0, (defender.percent - 70)) / 100 * 0.85;
@@ -20158,7 +20243,11 @@
                     spawnParticles(hitX, hitY, nelAtk ? '#ffffff' : '#bae6fd',
                         (big ? 8 : 3) + Math.round((nelAtk ? 5 : 0) + (adaptAtk ? 3 : 0)),
                         6, 4.6, big ? 18 : 12, { glow: true, angle: launchRad, spread: 1.4 });
+<<<<<<< HEAD
                     hitstopFrames = Math.min(6, Math.max(hitstopFrames, big ? 5 : 3));
+=======
+                    hitstopFrames = Math.max(hitstopFrames, big ? 10 : 4);
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                     camera.punch = Math.max(camera.punch, big ? 0.034 : 0.012);
                     if (big || nelAtk || adaptAtk) {
                         screenFlash('56, 189, 248', big ? 5 : 3, big ? 0.12 : 0.07);
@@ -20335,6 +20424,7 @@
                 for (let i = projectiles.length - 1; i >= 0; i--) {
                     const p = projectiles[i];
 
+<<<<<<< HEAD
                 // ---- FLEETWAY GASTER-CLASS BEAM ------------------------------------
                     // A sustained beam anchored to his eye line. Every tick it shoves
                     // whoever it is touching away from him, so it reads as a blast that
@@ -20635,6 +20725,8 @@
                         }
                         continue;
                     }
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
 
                     // ---- ISAGI BALL / NEL GUN ROUNDS ----
                     if (p.kind === 'isagi_ball' || p.kind === 'isagi_bullet') {
@@ -29340,6 +29432,7 @@
                     ctx.fill();
                 };
 
+<<<<<<< HEAD
                 if (tag === 'chaos' || tag === 'chaos_hit') {
                     /* Fleetway's strikes: a gold chaos hoop around the limb, a
                        red-hot inner seam, and sparks thrown off the leading edge. */
@@ -29380,6 +29473,8 @@
                     return;
                 }
 
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 if (tag === 'subaru' || tag === 'subaru_hit') {
                     const big = tag === 'subaru_hit' ? 1.4 : 1;
                     const sweep = dir > 0 ? 1 : -1;
@@ -30632,6 +30727,7 @@
                     ctx.fill();
                 }
 
+<<<<<<< HEAD
                 // ---- shared model lighting -------------------------------------------
                 // Every fighter now gets a palette-tinted rim halo and a light pool on
                 // the floor, which lifts the whole cast off the background and gives the
@@ -30661,6 +30757,8 @@
                     ctx.restore();
                 }
 
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 if (f.tagId) drawTagGround(f, frame);
 
                 if (f.state === 'RESPAWN') {
@@ -32984,6 +33082,7 @@
             window.getSkinFx = getSkinFx;
 
             function getBaseFighterPalette(charId) {
+<<<<<<< HEAD
                 if (charId === 'tsarista') {
                     // Snezhnayan royal winter: white-blue coat, silver hair, ice trim
                     return {
@@ -32999,6 +33098,8 @@
                         accent: '#a5f3fc'
                     };
                 }
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 if (charId === 'subaru') {
                     return {
                         torso: '#141821',
@@ -33027,6 +33128,7 @@
                         accent: '#38bdf8'
                     };
                 }
+<<<<<<< HEAD
                 if (charId === 'fleetway') {
                     return {
                         torso: '#f7d117',
@@ -33041,6 +33143,8 @@
                         accent: '#fde047'
                     };
                 }
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 if (charId === 'megumin') {
                     return {
                         torso: '#b91c1c',
@@ -33362,6 +33466,7 @@
                         // tucked back against the jacket so his silhouette stays closed
                         frontHand = { x: 13, y: -49 + bob };
                         backHand = { x: 5, y: -55 - bob * 0.4 };
+<<<<<<< HEAD
                     } else if (f.charId === 'tsarista') {
                         if ((f.sovMode || 0) > 0) {
                             // Sovereign Cryo Mode: bow held low and level, draw hand ready at the string
@@ -33378,6 +33483,8 @@
                             backHand = { x: 3, y: -58 - bob * 0.4 };
                             swordAngle = -1.32 + Math.sin(t * 0.06) * 0.04;
                         }
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                     } else {
                         // Light Yagami: composed upright detective stance holding Death Note at side
                         frontHand = { x: 12, y: -52 + bob };
@@ -38803,6 +38910,7 @@
                 drawIsagiReadAura(f, frame);
             }
 
+<<<<<<< HEAD
             /* =========================================================
                FLEETWAY SONIC — the golden hedgehog.
                A hedgehog silhouette on the shared rig: a heavy quill
@@ -39211,15 +39319,20 @@
                 ctx.restore();
             }
 
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
             function drawFighterTorso(f, palette, frame) {
                 if (f.charId === 'isagi') {
                     drawIsagiTorso(f, palette, frame);
                     return;
                 }
+<<<<<<< HEAD
                 if (f.charId === 'fleetway') {
                     drawFleetwayTorso(f, palette, frame);
                     return;
                 }
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 const _torsoMtx = ctx.getTransform();
                 ctx.strokeStyle = '#090d16';
                 ctx.lineWidth = 1.9;
@@ -40417,6 +40530,7 @@
                     lock(sp[0], sp[1], sp[2] + sway * 0.5, sp[3] - lift * 0.5, sp[4], sp[5], i % 3 === 1);
                 });
 
+<<<<<<< HEAD
                 /* ---------------- 3. fringe: locks sweeping across the brow ---------------- */
                 // short, wide and forward-leaning, so the hairline breaks up instead
                 // of sitting on the forehead as a smooth band
@@ -40431,6 +40545,28 @@
                 fringe.forEach((fr, i) => {
                     lock(fr[0], fr[1], fr[2] + sway * 0.3, fr[3], fr[4], fr[5], i % 2 === 1, true);
                 });
+=======
+                /* ---------------- 2. Shinjuku: long tips trailing behind the skull ---------------- */
+                if (shinjuku) {
+                    [[-13.0, -14.4, -19.4, -16.4, -15.4, -9.2],
+                     [-12.2, -9.4, -18.2, -11.4, -14.2, -4.6]].forEach((tp) => {
+                        const tg = ctx.createLinearGradient(tp[0], tp[1], tp[2], tp[3]);
+                        tg.addColorStop(0, '#eef5ff');
+                        tg.addColorStop(1, '#a2b4cb');
+                        ctx.fillStyle = tg;
+                        ctx.strokeStyle = 'rgba(10, 15, 24, 0.75)';
+                        ctx.lineWidth = 1.0;
+                        ctx.beginPath();
+                        ctx.moveTo(tp[0], tp[1]);
+                        ctx.quadraticCurveTo(tp[2] - 1.0, tp[3] + 1.2, tp[2] + sway, tp[3] - lift * 0.3);
+                        ctx.quadraticCurveTo(tp[4] + 1.4, tp[5] + 3.6, tp[4], tp[5]);
+                        ctx.quadraticCurveTo(tp[0] + 1.2, tp[1] + 3.8, tp[0], tp[1]);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                    });
+                }
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
 
                 /* ---------------- 4. sideburns in front of the ears ---------------- */
                 lock(-12.4, -8.0, -11.9, -0.6, 1.8, 0.5, false);
@@ -40493,6 +40629,37 @@
                         ctx.stroke();
                     }
                 }
+
+                /* ---------------- 8. flyaways and lifted tips ---------------- */
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = 'rgba(236, 246, 255, 0.92)';
+                ctx.lineWidth = 1.0;
+                for (let fa = 0; fa < 6; fa++) {
+                    const side = fa % 2 ? 1 : -1;
+                    const rootX = side * (7.4 + (fa % 3) * 2.0);
+                    const rootY = topY + 3.4 + (fa % 4) * 1.6;
+                    const tipX = rootX + side * (3.0 + (fa % 3) * 2.2) + sway * 0.6;
+                    const tipY = rootY - 4.4 - (fa % 3) * 1.7 - lift * 0.8;
+                    ctx.beginPath();
+                    ctx.moveTo(rootX, rootY);
+                    ctx.quadraticCurveTo(rootX + side * 1.6, rootY - 2.4, tipX, tipY);
+                    ctx.stroke();
+                }
+                // one bright sweep across the crown, and a cool under-shadow
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(-10.2, topY + 5.4);
+                ctx.quadraticCurveTo(-2.2, topY + 0.9, 8.6, topY + 5.8);
+                ctx.stroke();
+                ctx.strokeStyle = 'rgba(154, 178, 208, 0.55)';
+                ctx.lineWidth = 1.0;
+                ctx.beginPath();
+                ctx.moveTo(-8.8, topY + 7.2);
+                ctx.quadraticCurveTo(-0.8, topY + 3.6, 9.6, topY + 7.6);
+                ctx.stroke();
+                ctx.restore();
 
                 ctx.restore();
             }
@@ -43653,6 +43820,7 @@
                     drawIsagiHead(f, palette, headTilt, frame);
                     return;
                 }
+<<<<<<< HEAD
                 if (f.charId === 'fleetway') {
                     drawFleetwayHead(f, palette, headTilt, frame);
                     return;
@@ -43661,6 +43829,8 @@
                     drawTsaristaHead(f, palette, headTilt, frame);
                     return;
                 }
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 const m0 = ctx.getTransform();
                 drawFighterHeadBase(f, palette, headTilt, frame);
                 ctx.save();
@@ -48304,6 +48474,7 @@
                 ctx.closePath();
                 ctx.fill();
 
+<<<<<<< HEAD
                 /* ---- layered energy: outer wash + hot spine -------------------
                    A second, wider translucent cone behind the core and a bright
                    filament down the centre. Every beam, blast and ultimate that
@@ -48358,6 +48529,14 @@
                 ctx.strokeStyle = bc.color || '#38bdf8';
                 ctx.lineWidth = 2.4;
                 ctx.beginPath();
+=======
+                // A leading chevron and two edge streaks. The old ellipse here made
+                // every blast cone read as yet another hoop around the impact.
+                const fr = 9 + progress * 15;
+                ctx.strokeStyle = bc.color || '#38bdf8';
+                ctx.lineWidth = 2.4;
+                ctx.beginPath();
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 ctx.moveTo(len * 0.18, -fr * 1.55);
                 ctx.quadraticCurveTo(len * 0.56, -fr * 0.42, len * 0.76, 0);
                 ctx.quadraticCurveTo(len * 0.56, fr * 0.42, len * 0.18, fr * 1.55);
@@ -49264,6 +49443,7 @@
                     return;
                 }
 
+<<<<<<< HEAD
                 // ---- FLEETWAY GASTER-CLASS BEAM ----
                 // One enormous horizontal blast: a white-hot core inside layered
                 // gold and chaos-red sheaths, with a flare at the muzzle and rings
@@ -49420,6 +49600,8 @@
                     return;
                 }
 
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 // ---- CUPHEAD LOBBER ----
                 if (p.kind === 'cuphead_lob') {
                     ctx.rotate(p.spin || 0);
@@ -50717,6 +50899,7 @@
             }
 
             function drawStageBackground(stage, w, h, cam, frame, st) {
+<<<<<<< HEAD
                 if (stage.id === 'snezhnaya') {
                     /* Zapolyarny Palace, the Tsaritsa's own terrace. Night sits over
                        Snezhnaya in bands of indigo and pale cyan; an aurora breathes
@@ -50925,6 +51108,8 @@
                     ctx.restore();
                     return;
                 }
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 if (stage.id === 'roswaal') {
                     /* Roswaal Manor at dusk. The house sits low behind the terrace so
                        the platform line stays clear: a wide chateau with two towers,
@@ -53383,6 +53568,7 @@
                         ctx.fill();
                     }
                     ctx.globalAlpha = 1;
+<<<<<<< HEAD
                 } else if (stage.id === 'greenhill') {
                     /* GREEN HILL: OUT COME MEMORIES
                        The memory of Green Hill, remembered wrong. The cliffs, grass and
@@ -53543,6 +53729,8 @@
                     }
                     ctx.globalAlpha = 1;
                     ctx.globalCompositeOperation = 'source-over';
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 }
 
                 drawStageLife(stage, w, h, cam, frame);
@@ -53562,7 +53750,11 @@
                             : id === 'warehouse' ? '250, 204, 21'
                                 : id === 'namek' ? '74, 222, 128'
                                     : id === 'uchiha' ? '185, 28, 28'
+<<<<<<< HEAD
                                     : id === 'crimson' ? '248, 113, 113' : id === 'greenhill' ? '134, 239, 172' : '251, 146, 60';
+=======
+                                    : id === 'crimson' ? '248, 113, 113' : '251, 146, 60';
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 ctx.save();
 
                 // Shared living layer: every arena gets a slow light sweep, rising
@@ -54059,8 +54251,12 @@
                     inkwell: { accent: '#fda4af', accent2: '#fbbf24', slab: '#7a4a2e', slab2: '#4d2d1b', trim: 'rgba(253, 164, 175, 0.6)' },
                     temennigru: { accent: '#60a5fa', accent2: '#f87171', slab: '#1b1030', slab2: '#0b0716', trim: 'rgba(96, 165, 250, 0.55)' },
                     studio: { accent: '#ef4444', accent2: '#fbbf24', slab: '#1d1120', slab2: '#0b0610', trim: 'rgba(239, 68, 68, 0.6)' },
+<<<<<<< HEAD
                     roswaal: { accent: '#f7c98b', accent2: '#c4b5fd', slab: '#3a3040', slab2: '#191322', trim: 'rgba(247, 201, 139, 0.45)' },
                     greenhill: { accent: '#86efac', accent2: '#fbbf24', slab: '#6b3f1d', slab2: '#33190b', trim: 'rgba(134, 239, 172, 0.5)' }
+=======
+                    roswaal: { accent: '#f7c98b', accent2: '#c4b5fd', slab: '#3a3040', slab2: '#191322', trim: 'rgba(247, 201, 139, 0.45)' }
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 };
 
                 if (MODERN_STAGE_ART[stage.id]) {
@@ -56816,6 +57012,7 @@
                 const ch = canvasEl.height;
                 sctx.clearRect(0, 0, cw, ch);
 
+<<<<<<< HEAD
                 if (stageId === 'snezhnaya') {
                     // ---- Zapolyarny Palace preview ----
                     const horizon2 = ch * 0.74;
@@ -57013,6 +57210,9 @@
                         sctx.closePath(); sctx.fill();
                     }
                 } else if (stageId === 'roswaal') {
+=======
+                if (stageId === 'roswaal') {
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                     const gy = ch * 0.76;
                     const g = sctx.createLinearGradient(0, 0, 0, gy);
                     g.addColorStop(0, '#140d24');
@@ -60039,6 +60239,7 @@
                         g.stroke();
                         g.restore();
                     }
+<<<<<<< HEAD
                 } else if (charId === 'fleetway') {
                     /* SUPER FLEETWAY — he never lands. Gold chaos light boils off
                        him, the seven emeralds ring him like a planet's rings, and
@@ -60513,6 +60714,8 @@
                     g.ellipse(0, -250, 76, 134, 0, -1.9, 0.5);
                     g.stroke();
                     g.restore();
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 } else {
                     vpLegs(g, [0, -150], [-28, -78], [-38, -4], [26, -78], [36, -4], '#111827', 22);
                     vpTorso(g, -150, -236, 32, 40, '#1f2937', '#334155');
@@ -60550,6 +60753,7 @@
                 return { skin: f.skin || 0, nel };
             }
 
+<<<<<<< HEAD
             /* ------------------------------------------------------------------
                Cinematic stage behind a victory pose. The old portrait popped into
                its final pose on frame one and only bobbed after that, which read
@@ -60674,6 +60878,8 @@
                 g.fillRect(0, 0, W, H);
             }
 
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
             function startVictoryPose(cv, charId, opts) {
                 if (!cv) return;
                 stopVictoryPose();
@@ -60690,6 +60896,7 @@
                     const e = Math.min(1.6, t / 0.62);        // entry progress
                     const ease = 1 - Math.pow(1 - Math.min(1, e), 3);
                     try {
+<<<<<<< HEAD
                         drawVictoryStage(g, W, H, t, col, e);
                         g.save();
                         // land from slightly below and oversized, then settle
@@ -60704,6 +60911,10 @@
                         drawVictoryPose(g, charId, t, W, H, opts);
                         g.restore();
                     } catch (err) { }
+=======
+                        drawVictoryPose(g, charId, t, W, H, opts);
+                    } catch (e) { }
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                     victoryPoseRaf = requestAnimationFrame(frame);
                 }
                 victoryPoseRaf = requestAnimationFrame(frame);
@@ -61124,7 +61335,11 @@
                 const y = (ev.clientY || (el.getBoundingClientRect().top + el.getBoundingClientRect().height / 2));
                 burst.style.left = x + 'px';
                 burst.style.top = y + 'px';
+<<<<<<< HEAD
                 let html = '<span class="mp-echo"></span><span class="mp-core"></span><span class="mp-ring"></span><span class="mp-ring r2"></span><span class="mp-slash"></span><span class="mp-slash s2"></span><span class="mp-cross"></span>';
+=======
+                let html = '<span class="mp-core"></span><span class="mp-ring"></span><span class="mp-ring r2"></span><span class="mp-slash"></span>';
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
                 for (let i = 0; i < 10; i++) {
                     const a = (i / 10) * 360 + (Math.random() * 18 - 9);
                     const d = 30 + Math.random() * 34;
@@ -61136,6 +61351,7 @@
             }, { capture: true, passive: true });
         })();
     </script>
+<<<<<<< HEAD
     <style id="polishFxStyle">
         /* ---------- SCREEN TRANSITIONS ---------- */
         /* Screens fade + lift in instead of snapping, and their panels stagger
@@ -61230,6 +61446,8 @@
             transition: transform 0.18s cubic-bezier(.2,.8,.3,1), box-shadow 0.22s ease, filter 0.2s ease, opacity 0.24s ease;
         }
     </style>
+=======
+>>>>>>> 8061c506cbe1b6f9521794e1c378f933db909dec
 </body>
 
 </html>
